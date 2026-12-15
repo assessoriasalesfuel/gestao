@@ -1,0 +1,46 @@
+# SF Gestão
+
+Sistema de gestão interno da **Assessoria Sales Fuel**: clientes, acompanhamento (onboarding e
+implantação) e financeiro. Roda só neste computador e só o dono usa.
+
+## Como usar
+
+- **Abrir:** dois cliques em `Abrir SF Gestão.cmd` → abre <http://localhost:3456> no navegador
+  (prepara tudo sozinho e faz a cópia de segurança do dia).
+- **Esqueceu a senha:** dois cliques em `Trocar senha do SF Gestão.cmd`; no próximo acesso o
+  sistema pede uma senha nova.
+
+## Comandos (desenvolvimento)
+
+| Comando                | O que faz                                                          |
+| ---------------------- | ------------------------------------------------------------------ |
+| `npm run dev`          | Versão de construção, com dados de teste (porta 3000)              |
+| `npm run verificar`    | Confere tipos, qualidade e formatação do código                    |
+| `npm run banco:gerar`  | Cria a migração do banco a partir de `src/banco/esquema.ts`        |
+| `npm run banco:migrar` | Aplica as migrações no banco de teste                              |
+| `npm run banco:zerar`  | Recria o banco de teste com dados fictícios (só aceita o de teste) |
+| `npm run banco:copia`  | Faz agora a cópia de segurança do banco real                       |
+
+## Pastas
+
+```
+banco/migracoes/      mudanças do banco, em ordem
+notas/                anotações técnicas (ambiente, banco e login, segurança, Next.js)
+public/marca/         logos sem fundo
+scripts/              abrir o sistema, trocar senha, cópia, dados de teste, Lighthouse
+src/app/              telas: (publico)/entrar e (sistema)/…
+src/banco/            esquema e conexão do banco
+src/componentes/      peças visuais (ui, layout, gráficos, marca)
+src/estilos/          cores, fontes e formas da marca (marca.css é a fonte única)
+src/lib/              regras gerais (login, sessão, menu, período, formatação)
+src/modulos/          clientes, acompanhamento, financeiro e painel
+src/proxy.ts          porteiro: política de segurança e exigência de login
+```
+
+## Tecnologia
+
+Next.js 16 · React 19 · TypeScript rigoroso · Tailwind CSS 4 · shadcn/ui (Radix) ·
+PostgreSQL 18 + Drizzle · ESLint · Prettier. Versões travadas no `package.json`.
+
+Documentos: [ESTADO.md](ESTADO.md) (situação atual) · [PLANO.md](PLANO.md) (visão do sistema) ·
+[notas/seguranca.md](notas/seguranca.md).

@@ -1,0 +1,286 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1795316879598,
+      "tag": "0000_preparar",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1795317086780,
+      "tag": "0001_tabelas",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1795317101267,
+      "tag": "0002_permissoes",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1795355756790,
+      "tag": "0003_preparar_clientes",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1795355767690,
+      "tag": "0004_clientes",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1795355770875,
+      "tag": "0005_permissoes_clientes",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1795732880620,
+      "tag": "0006_historico_status",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1795732884537,
+      "tag": "0007_historico_regras",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1795736775181,
+      "tag": "0008_financeiro",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1795736789784,
+      "tag": "0009_financeiro_regras",
+      "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1795822210437,
+      "tag": "0010_cobrancas",
+      "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1795822213969,
+      "tag": "0011_cobrancas_regras",
+      "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1795822772598,
+      "tag": "0012_cobrancas_aviso_previo",
+      "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "7",
+      "when": 1795823696672,
+      "tag": "0013_despesas",
+      "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "7",
+      "when": 1795823712867,
+      "tag": "0014_despesas_regras",
+      "breakpoints": true
+    },
+    {
+      "idx": 15,
+      "version": "7",
+      "when": 1795832860094,
+      "tag": "0015_checklists",
+      "breakpoints": true
+    },
+    {
+      "idx": 16,
+      "version": "7",
+      "when": 1795832863451,
+      "tag": "0016_checklists_regras",
+      "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "7",
+      "when": 1795994270906,
+      "tag": "0017_interacoes",
+      "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "7",
+      "when": 1795994274069,
+      "tag": "0018_interacoes_regras",
+      "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "7",
+      "when": 1795995190536,
+      "tag": "0019_tarefas",
+      "breakpoints": true
+    },
+    {
+      "idx": 20,
+      "version": "7",
+      "when": 1795995193690,
+      "tag": "0020_tarefas_regras",
+      "breakpoints": true
+    },
+    {
+      "idx": 21,
+      "version": "7",
+      "when": 1796298822757,
+      "tag": "0021_parcelas",
+      "breakpoints": true
+    },
+    {
+      "idx": 22,
+      "version": "7",
+      "when": 1796298831837,
+      "tag": "0022_cobrancas_pausa_parcelas",
+      "breakpoints": true
+    },
+    {
+      "idx": 23,
+      "version": "7",
+      "when": 1796300238407,
+      "tag": "0023_simplificacao",
+      "breakpoints": true
+    },
+    {
+      "idx": 24,
+      "version": "7",
+      "when": 1796300248170,
+      "tag": "0024_sem_login",
+      "breakpoints": true
+    },
+    {
+      "idx": 25,
+      "version": "7",
+      "when": 1796302866656,
+      "tag": "0025_saldo_parcial",
+      "breakpoints": true
+    },
+    {
+      "idx": 26,
+      "version": "7",
+      "when": 1796329136468,
+      "tag": "0026_configuracao",
+      "breakpoints": true
+    },
+    {
+      "idx": 27,
+      "version": "7",
+      "when": 1796329142255,
+      "tag": "0027_configuracao_permissoes",
+      "breakpoints": true
+    },
+    {
+      "idx": 28,
+      "version": "7",
+      "when": 1796330568209,
+      "tag": "0028_impostos_mei",
+      "breakpoints": true
+    },
+    {
+      "idx": 29,
+      "version": "7",
+      "when": 1796331273780,
+      "tag": "0029_minha_empresa",
+      "breakpoints": true
+    },
+    {
+      "idx": 30,
+      "version": "7",
+      "when": 1796331287061,
+      "tag": "0030_das_em_a_pagar",
+      "breakpoints": true
+    },
+    {
+      "idx": 31,
+      "version": "7",
+      "when": 1796333048352,
+      "tag": "0031_das_a_partir_de_2027",
+      "breakpoints": true
+    },
+    {
+      "idx": 32,
+      "version": "7",
+      "when": 1796334621992,
+      "tag": "0032_entrada_com_senha",
+      "breakpoints": true
+    },
+    {
+      "idx": 33,
+      "version": "7",
+      "when": 1796334629218,
+      "tag": "0033_entrada_permissoes",
+      "breakpoints": true
+    },
+    {
+      "idx": 34,
+      "version": "7",
+      "when": 1796487337761,
+      "tag": "0034_mensagens",
+      "breakpoints": true
+    },
+    {
+      "idx": 35,
+      "version": "7",
+      "when": 1796487361692,
+      "tag": "0035_mensagens_padrao",
+      "breakpoints": true
+    },
+    {
+      "idx": 36,
+      "version": "7",
+      "when": 1796515257907,
+      "tag": "0036_remover_mensagens",
+      "breakpoints": true
+    },
+    {
+      "idx": 37,
+      "version": "7",
+      "when": 1796516486456,
+      "tag": "0037_permissoes_minimas_login",
+      "breakpoints": true
+    },
+    {
+      "idx": 38,
+      "version": "7",
+      "when": 1797265754330,
+      "tag": "0038_pagamento_em_partes",
+      "breakpoints": true
+    },
+    {
+      "idx": 39,
+      "version": "7",
+      "when": 1797281019517,
+      "tag": "0039_excluir_item_modelo",
+      "breakpoints": true
+    }
+  ]
+}

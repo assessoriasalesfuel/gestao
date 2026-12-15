@@ -1,0 +1,2 @@
+ALTER TABLE "cobrancas" ADD COLUMN "saldo_de" uuid;--> statement-breakpoint
+ALTER TABLE "cobrancas" ADD CONSTRAINT "cobrancas_saldo_de_cobrancas_id_fk" FOREIGN KEY ("saldo_de") REFERENCES "public"."cobrancas"("id") ON DELETE restrict ON UPDATE no action;

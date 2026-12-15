@@ -1,0 +1,56 @@
+{
+  "name": "sf-gestao",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev -H 127.0.0.1",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "tipos": "next typegen && tsc --noEmit",
+    "formatar": "prettier --write .",
+    "formatar:conferir": "prettier --check .",
+    "verificar": "npm run tipos && npm run lint && npm run formatar:conferir",
+    "banco:gerar": "node --env-file=.env.local node_modules/drizzle-kit/bin.cjs generate",
+    "banco:migrar": "node --env-file=.env.local node_modules/drizzle-kit/bin.cjs migrate",
+    "banco:zerar": "node --env-file=.env.local scripts/banco-zerar.mts && npm run banco:migrar && npm run banco:dados-teste",
+    "banco:dados-teste": "node --env-file=.env.local scripts/usuarios.mts dados-teste && node --env-file=.env.local scripts/clientes-teste.mts && node --env-file=.env.local scripts/financeiro-teste.mts && node --env-file=.env.local scripts/cobrancas-teste.mts && node --env-file=.env.local scripts/despesas-teste.mts && node --env-file=.env.local scripts/acompanhamento-teste.mts && npm run teste:senha",
+    "usuario:criar": "node --env-file=.env.local scripts/usuarios.mts criar",
+    "usar": "node scripts/usar.mts",
+    "publicar": "node scripts/publicar.mts",
+    "servidor:levar-dados": "node scripts/levar-para-servidor.mts",
+    "banco:copia": "node scripts/copia-seguranca.mts --agora",
+    "teste:senha": "node --env-file=.env.local scripts/senha-teste.mts"
+  },
+  "dependencies": {
+    "class-variance-authority": "0.7.1",
+    "cn": "0.5.2",
+    "drizzle-orm": "0.45.4",
+    "lucide-react": "1.77.0",
+    "next": "16.4.6",
+    "pg": "8.23.1",
+    "radix-ui": "1.8.1",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "sonner": "2.0.8",
+    "tw-animate-css": "1.4.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@tailwindcss/turbopack": "4.3.3",
+    "@types/node": "20.19.43",
+    "@types/pg": "8.23.1",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "drizzle-kit": "0.31.11",
+    "eslint": "9.39.5",
+    "eslint-config-next": "16.4.6",
+    "prettier": "3.10.1",
+    "prettier-plugin-tailwindcss": "0.8.1",
+    "tailwindcss": "4.3.3",
+    "typescript": "5.9.3"
+  },
+  "engines": {
+    "node": ">=20.9"
+  }
+}

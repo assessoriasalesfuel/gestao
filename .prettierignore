@@ -1,0 +1,9 @@
+.next
+node_modules
+package-lock.json
+src/estilos/shadcn-base.css
+src/estilos/fontes
+public
+
+# Gerados pelo Drizzle (não editar à mão)
+banco/migracoes/meta/

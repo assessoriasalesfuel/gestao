@@ -1,0 +1,2577 @@
+{
+  "id": "acaaf2fe-4741-4f9d-94a8-e23b264c19ad",
+  "prevId": "3e5b54c2-5983-4913-80b6-88f0f659372c",
+  "version": "7",
+  "dialect": "postgresql",
+  "tables": {
+    "public.categorias_despesa": {
+      "name": "categorias_despesa",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "nome": {
+          "name": "nome",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "ativa": {
+          "name": "ativa",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": true
+        },
+        "criado_em": {
+          "name": "criado_em",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "atualizado_em": {
+          "name": "atualizado_em",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "categorias_despesa_nome_unico": {
+          "name": "categorias_despesa_nome_unico",
+          "columns": [
+            {
+              "expression": "lower(\"nome\")",
+              "isExpression": true,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "with": {},
+          "method": "btree",
+          "concurrently": false
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {
+        "categorias_despesa_ler": {
+          "name": "categorias_despesa_ler",
+          "as": "PERMISSIVE",
+          "for": "SELECT",
+          "to": [
+            "sf_app"
+          ],
+          "using": "public.papel_atual() = 'administrador'"
+        },
+        "categorias_despesa_cadastrar": {
+          "name": "categorias_despesa_cadastrar",
+          "as": "PERMISSIVE",
+          "for": "INSERT",
+          "to": [
+            "sf_app"
+          ],
+          "withCheck": "public.papel_atual() = 'administrador'"
+        },
+        "categorias_despesa_alterar": {
+          "name": "categorias_despesa_alterar",
+          "as": "PERMISSIVE",
+          "for": "UPDATE",
+          "to": [
+            "sf_app"
+          ],
+          "using": "public.papel_atual() = 'administrador'",
+          "withCheck": "public.papel_atual() = 'administrador'"
+        }
+      },
+      "checkConstraints": {
+        "categorias_despesa_nome_preenchido": {
+          "name": "categorias_despesa_nome_preenchido",
+          "value": "length(trim(\"categorias_despesa\".\"nome\")) > 0"
+        }
+      },
+      "isRLSEnabled": true
+    },
+    "public.checklists": {
+      "name": "checklists",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "cliente_id": {
+          "name": "cliente_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "fase": {
+          "name": "fase",
+          "type": "fase_checklist",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "inicio": {
+          "name": "inicio",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "criado_em": {
+          "name": "criado_em",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "checklists_cliente_fase_unico": {
+          "name": "checklists_cliente_fase_unico",
+          "columns": [
+            {
+              "expression": "cliente_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "fase",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "with": {},
+          "method": "btree",
+          "concurrently": false
+        }
+      },
+      "foreignKeys": {
+        "checklists_cliente_id_clientes_id_fk": {
+          "name": "checklists_cliente_id_clientes_id_fk",
+          "tableFrom": "checklists",
+          "columnsFrom": [
+            "cliente_id"
+          ],
+          "tableTo": "clientes",
+          "columnsTo": [
+            "id"
+          ],
+          "onUpdate": "no action",
+          "onDelete": "restrict"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {
+        "checklists_ler": {
+          "name": "checklists_ler",
+          "as": "PERMISSIVE",
+          "for": "SELECT",
+          "to": [
+            "sf_app"
+          ],
+          "using": "public.papel_atual() is not null"
+        },
+        "checklists_cadastrar": {
+          "name": "checklists_cadastrar",
+          "as": "PERMISSIVE",
+          "for": "INSERT",
+          "to": [
+            "sf_app"
+          ],
+          "withCheck": "public.papel_atual() in ('administrador', 'gestor')"
+        },
+        "checklists_alterar": {
+          "name": "checklists_alterar",
+          "as": "PERMISSIVE",
+          "for": "UPDATE",
+          "to": [
+            "sf_app"
+          ],
+          "using": "public.papel_atual() in ('administrador', 'gestor')",
+          "withCheck": "public.papel_atual() in ('administrador', 'gestor')"
+        }
+      },
+      "checkConstraints": {},
+      "isRLSEnabled": true
+    },
+    "public.clientes": {
+      "name": "clientes",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "empresa": {
+          "name": "empresa",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "documento": {
+          "name": "documento",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "responsavel": {
+          "name": "responsavel",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "whatsapp": {
+          "name": "whatsapp",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "email": {
+          "name": "email",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "cidade": {
+          "name": "cidade",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "uf": {
+          "name": "uf",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "segmento": {
+          "name": "segmento",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "instagram": {
+          "name": "instagram",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "origem": {
+          "name": "origem",
+          "type": "origem_cliente",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'outro'"
+        },
+        "data_entrada": {
+          "name": "data_entrada",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "status": {
+          "name": "status",
+          "type": "status_cliente",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'prospecto'"
+        },
+        "observacoes": {
+          "name": "observacoes",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "texto_busca": {
+          "name": "texto_busca",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "''"
+        },
+        "criado_por": {
+          "name": "criado_por",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "atualizado_por": {
+          "name": "atualizado_por",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "criado_em": {
+          "name": "criado_em",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "atualizado_em": {
+          "name": "atualizado_em",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "excluido_em": {
+          "name": "excluido_em",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "aviso_previo_fim": {
+          "name": "aviso_previo_fim",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {
+        "clientes_documento_unico": {
+          "name": "clientes_documento_unico",
+          "columns": [
+            {
+              "expression": "documento",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "with": {},
+          "method": "btree",
+          "where": "\"clientes\".\"documento\" is not null and \"clientes\".\"excluido_em\" is null",
+          "concurrently": false
+        },
+        "clientes_busca_idx": {
+          "name": "clientes_busca_idx",
+          "columns": [
+            {
+              "expression": "\"texto_busca\" gin_trgm_ops",
+              "isExpression": true,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "with": {},
+          "method": "gin",
+          "concurrently": false
+        },
+        "clientes_status_idx": {
+          "name": "clientes_status_idx",
+          "columns": [
+            {
+              "expression": "status",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "with": {},
+          "method": "btree",
+          "concurrently": false
+        }
+      },
+      "foreignKeys": {
+        "clientes_criado_por_usuarios_id_fk": {
+          "name": "clientes_criado_por_usuarios_id_fk",
+          "tableFrom": "clientes",
+          "columnsFrom": [
+            "criado_por"
+          ],
+          "tableTo": "usuarios",
+          "schemaTo": "autenticacao",
+          "columnsTo": [
+            "id"
+          ],
+          "onUpdate": "no action",
+          "onDelete": "set null"
+        },
+        "clientes_atualizado_por_usuarios_id_fk": {
+          "name": "clientes_atualizado_por_usuarios_id_fk",
+          "tableFrom": "clientes",
+          "columnsFrom": [
+            "atualizado_por"
+          ],
+          "tableTo": "usuarios",
+          "schemaTo": "autenticacao",
+          "columnsTo": [
+            "id"
+          ],
+          "onUpdate": "no action",
+          "onDelete": "set null"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {
+        "clientes_ler": {
+          "name": "clientes_ler",
+          "as": "PERMISSIVE",
+          "for": "SELECT",
+          "to": [
+            "sf_app"
+          ],
+          "using": "public.papel_atual() is not null"
+        },
+        "clientes_cadastrar": {
+          "name": "clientes_cadastrar",
+          "as": "PERMISSIVE",
+          "for": "INSERT",
+          "to": [
+            "sf_app"
+          ],
+          "withCheck": "public.papel_atual() in ('administrador', 'gestor')"
+        },
+        "clientes_alterar": {
+          "name": "clientes_alterar",
+          "as": "PERMISSIVE",
+          "for": "UPDATE",
+          "to": [
+            "sf_app"
+          ],
+          "using": "public.papel_atual() in ('administrador', 'gestor')",
+          "withCheck": "public.papel_atual() in ('administrador', 'gestor')"
+        }
+      },
+      "checkConstraints": {
+        "clientes_documento_formato": {
+          "name": "clientes_documento_formato",
+          "value": "\"clientes\".\"documento\" ~ '^([0-9]{11}|[0-9]{14})$'"
+        },
+        "clientes_whatsapp_formato": {
+          "name": "clientes_whatsapp_formato",
+          "value": "\"clientes\".\"whatsapp\" ~ '^[1-9][0-9]{9,10}$'"
+        },
+        "clientes_uf_valida": {
+          "name": "clientes_uf_valida",
+          "value": "uf is null or uf in ('AC', 'AL', 'AP', 'AM', 'BA', 'CE', 'DF', 'ES', 'GO', 'MA', 'MT', 'MS', 'MG', 'PA', 'PB', 'PR', 'PE', 'PI', 'RJ', 'RN', 'RS', 'RO', 'RR', 'SC', 'SP', 'SE', 'TO')"
+        },
+        "clientes_empresa_preenchida": {
+          "name": "clientes_empresa_preenchida",
+          "value": "length(trim(\"clientes\".\"empresa\")) > 0"
+        }
+      },
+      "isRLSEnabled": true
+    },
+    "public.cobrancas": {
+      "name": "cobrancas",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "cliente_id": {
+          "name": "cliente_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "origem": {
+          "name": "origem",
+          "type": "origem_cobranca",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "contrato_id": {
+          "name": "contrato_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "venda_id": {
+          "name": "venda_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "parcela": {
+          "name": "parcela",
+          "type": "smallint",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "saldo_de": {
+          "name": "saldo_de",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "descricao": {
+          "name": "descricao",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "competencia": {
+          "name": "competencia",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "vencimento": {
+          "name": "vencimento",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "valor_centavos": {
+          "name": "valor_centavos",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "pago_em": {
+          "name": "pago_em",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "valor_pago_centavos": {
+          "name": "valor_pago_centavos",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "forma_recebimento": {
+          "name": "forma_recebimento",
+          "type": "forma_recebimento",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "cancelada_em": {
+          "name": "cancelada_em",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "motivo_cancelamento": {
+          "name": "motivo_cancelamento",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "criado_por": {
+          "name": "criado_por",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "atualizado_por": {
+          "name": "atualizado_por",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "criado_em": {
+          "name": "criado_em",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "atualizado_em": {
+          "name": "atualizado_em",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "cobrancas_contrato_mes_unico": {
+          "name": "cobrancas_contrato_mes_unico",
+          "columns": [
+            {
+              "expression": "contrato_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "competencia",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "with": {},
+          "method": "btree",
+          "where": "\"cobrancas\".\"contrato_id\" is not null",
+          "concurrently": false
+        },
+        "cobrancas_venda_parcela_unica": {
+          "name": "cobrancas_venda_parcela_unica",
+          "columns": [
+            {
+              "expression": "venda_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "parcela",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "with": {},
+          "method": "btree",
+          "where": "\"cobrancas\".\"venda_id\" is not null",
+          "concurrently": false
+        },
+        "cobrancas_vencimento_idx": {
+          "name": "cobrancas_vencimento_idx",
+          "columns": [
+            {
+              "expression": "vencimento",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "with": {},
+          "method": "btree",
+          "concurrently": false
+        },
+        "cobrancas_cliente_idx": {
+          "name": "cobrancas_cliente_idx",
+          "columns": [
+            {
+              "expression": "cliente_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "vencimento",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "with": {},
+          "method": "btree",
+          "concurrently": false
+        }
+      },
+      "foreignKeys": {
+        "cobrancas_cliente_id_clientes_id_fk": {
+          "name": "cobrancas_cliente_id_clientes_id_fk",
+          "tableFrom": "cobrancas",
+          "columnsFrom": [
+            "cliente_id"
+          ],
+          "tableTo": "clientes",
+          "columnsTo": [
+            "id"
+          ],
+          "onUpdate": "no action",
+          "onDelete": "restrict"
+        },
+        "cobrancas_contrato_id_contratos_id_fk": {
+          "name": "cobrancas_contrato_id_contratos_id_fk",
+          "tableFrom": "cobrancas",
+          "columnsFrom": [
+            "contrato_id"
+          ],
+          "tableTo": "contratos",
+          "columnsTo": [
+            "id"
+          ],
+          "onUpdate": "no action",
+          "onDelete": "restrict"
+        },
+        "cobrancas_venda_id_vendas_avulsas_id_fk": {
+          "name": "cobrancas_venda_id_vendas_avulsas_id_fk",
+          "tableFrom": "cobrancas",
+          "columnsFrom": [
+            "venda_id"
+          ],
+          "tableTo": "vendas_avulsas",
+          "columnsTo": [
+            "id"
+          ],
+          "onUpdate": "no action",
+          "onDelete": "restrict"
+        },
+        "cobrancas_saldo_de_cobrancas_id_fk": {
+          "name": "cobrancas_saldo_de_cobrancas_id_fk",
+          "tableFrom": "cobrancas",
+          "columnsFrom": [
+            "saldo_de"
+          ],
+          "tableTo": "cobrancas",
+          "columnsTo": [
+            "id"
+          ],
+          "onUpdate": "no action",
+          "onDelete": "restrict"
+        },
+        "cobrancas_criado_por_usuarios_id_fk": {
+          "name": "cobrancas_criado_por_usuarios_id_fk",
+          "tableFrom": "cobrancas",
+          "columnsFrom": [
+            "criado_por"
+          ],
+          "tableTo": "usuarios",
+          "schemaTo": "autenticacao",
+          "columnsTo": [
+            "id"
+          ],
+          "onUpdate": "no action",
+          "onDelete": "set null"
+        },
+        "cobrancas_atualizado_por_usuarios_id_fk": {
+          "name": "cobrancas_atualizado_por_usuarios_id_fk",
+          "tableFrom": "cobrancas",
+          "columnsFrom": [
+            "atualizado_por"
+          ],
+          "tableTo": "usuarios",
+          "schemaTo": "autenticacao",
+          "columnsTo": [
+            "id"
+          ],
+          "onUpdate": "no action",
+          "onDelete": "set null"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {
+        "cobrancas_ler": {
+          "name": "cobrancas_ler",
+          "as": "PERMISSIVE",
+          "for": "SELECT",
+          "to": [
+            "sf_app"
+          ],
+          "using": "public.papel_atual() = 'administrador'"
+        },
+        "cobrancas_cadastrar": {
+          "name": "cobrancas_cadastrar",
+          "as": "PERMISSIVE",
+          "for": "INSERT",
+          "to": [
+            "sf_app"
+          ],
+          "withCheck": "public.papel_atual() = 'administrador'"
+        },
+        "cobrancas_alterar": {
+          "name": "cobrancas_alterar",
+          "as": "PERMISSIVE",
+          "for": "UPDATE",
+          "to": [
+            "sf_app"
+          ],
+          "using": "public.papel_atual() = 'administrador'",
+          "withCheck": "public.papel_atual() = 'administrador'"
+        }
+      },
+      "checkConstraints": {
+        "cobrancas_valores_validos": {
+          "name": "cobrancas_valores_validos",
+          "value": "\"cobrancas\".\"valor_centavos\" >= 0 and (\"cobrancas\".\"valor_pago_centavos\" is null or \"cobrancas\".\"valor_pago_centavos\" >= 0)"
+        },
+        "cobrancas_pagamento_completo": {
+          "name": "cobrancas_pagamento_completo",
+          "value": "(\"cobrancas\".\"pago_em\" is null) = (\"cobrancas\".\"forma_recebimento\" is null) and (\"cobrancas\".\"pago_em\" is null) = (\"cobrancas\".\"valor_pago_centavos\" is null)"
+        },
+        "cobrancas_paga_ou_cancelada": {
+          "name": "cobrancas_paga_ou_cancelada",
+          "value": "not (\"cobrancas\".\"pago_em\" is not null and \"cobrancas\".\"cancelada_em\" is not null)"
+        },
+        "cobrancas_origem_coerente": {
+          "name": "cobrancas_origem_coerente",
+          "value": "(\"cobrancas\".\"origem\" = 'contrato' and \"cobrancas\".\"contrato_id\" is not null and \"cobrancas\".\"competencia\" is not null) or (\"cobrancas\".\"origem\" = 'venda' and \"cobrancas\".\"venda_id\" is not null) or (\"cobrancas\".\"origem\" = 'manual' and \"cobrancas\".\"contrato_id\" is null and \"cobrancas\".\"venda_id\" is null)"
+        }
+      },
+      "isRLSEnabled": true
+    },
+    "public.configuracao": {
+      "name": "configuracao",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "smallint",
+          "primaryKey": true,
+          "notNull": true,
+          "default": 1
+        },
+        "aliquota_impostos": {
+          "name": "aliquota_impostos",
+          "type": "numeric(5, 2)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 6
+        },
+        "atualizado_em": {
+          "name": "atualizado_em",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {
+        "configuracao_ler": {
+          "name": "configuracao_ler",
+          "as": "PERMISSIVE",
+          "for": "SELECT",
+          "to": [
+            "sf_app"
+          ],
+          "using": "public.papel_atual() = 'administrador'"
+        },
+        "configuracao_cadastrar": {
+          "name": "configuracao_cadastrar",
+          "as": "PERMISSIVE",
+          "for": "INSERT",
+          "to": [
+            "sf_app"
+          ],
+          "withCheck": "public.papel_atual() = 'administrador'"
+        },
+        "configuracao_alterar": {
+          "name": "configuracao_alterar",
+          "as": "PERMISSIVE",
+          "for": "UPDATE",
+          "to": [
+            "sf_app"
+          ],
+          "using": "public.papel_atual() = 'administrador'",
+          "withCheck": "public.papel_atual() = 'administrador'"
+        }
+      },
+      "checkConstraints": {
+        "configuracao_linha_unica": {
+          "name": "configuracao_linha_unica",
+          "value": "\"configuracao\".\"id\" = 1"
+        },
+        "configuracao_aliquota_valida": {
+          "name": "configuracao_aliquota_valida",
+          "value": "\"configuracao\".\"aliquota_impostos\" >= 0 and \"configuracao\".\"aliquota_impostos\" <= 50"
+        }
+      },
+      "isRLSEnabled": true
+    },
+    "public.contratos": {
+      "name": "contratos",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "cliente_id": {
+          "name": "cliente_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "plano_id": {
+          "name": "plano_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "valor_centavos": {
+          "name": "valor_centavos",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "dia_vencimento": {
+          "name": "dia_vencimento",
+          "type": "smallint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "inicio": {
+          "name": "inicio",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "fim": {
+          "name": "fim",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "usuarios_extras": {
+          "name": "usuarios_extras",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "valor_usuario_extra_centavos": {
+          "name": "valor_usuario_extra_centavos",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "investimento_anuncios_centavos": {
+          "name": "investimento_anuncios_centavos",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "observacoes": {
+          "name": "observacoes",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "criado_por": {
+          "name": "criado_por",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "criado_em": {
+          "name": "criado_em",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "atualizado_em": {
+          "name": "atualizado_em",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "contratos_um_ativo_por_cliente": {
+          "name": "contratos_um_ativo_por_cliente",
+          "columns": [
+            {
+              "expression": "cliente_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "with": {},
+          "method": "btree",
+          "where": "\"contratos\".\"fim\" is null",
+          "concurrently": false
+        },
+        "contratos_cliente_idx": {
+          "name": "contratos_cliente_idx",
+          "columns": [
+            {
+              "expression": "cliente_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "inicio",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "with": {},
+          "method": "btree",
+          "concurrently": false
+        }
+      },
+      "foreignKeys": {
+        "contratos_cliente_id_clientes_id_fk": {
+          "name": "contratos_cliente_id_clientes_id_fk",
+          "tableFrom": "contratos",
+          "columnsFrom": [
+            "cliente_id"
+          ],
+          "tableTo": "clientes",
+          "columnsTo": [
+            "id"
+          ],
+          "onUpdate": "no action",
+          "onDelete": "restrict"
+        },
+        "contratos_plano_id_servicos_id_fk": {
+          "name": "contratos_plano_id_servicos_id_fk",
+          "tableFrom": "contratos",
+          "columnsFrom": [
+            "plano_id"
+          ],
+          "tableTo": "servicos",
+          "columnsTo": [
+            "id"
+          ],
+          "onUpdate": "no action",
+          "onDelete": "restrict"
+        },
+        "contratos_criado_por_usuarios_id_fk": {
+          "name": "contratos_criado_por_usuarios_id_fk",
+          "tableFrom": "contratos",
+          "columnsFrom": [
+            "criado_por"
+          ],
+          "tableTo": "usuarios",
+          "schemaTo": "autenticacao",
+          "columnsTo": [
+            "id"
+          ],
+          "onUpdate": "no action",
+          "onDelete": "set null"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {
+        "contratos_ler": {
+          "name": "contratos_ler",
+          "as": "PERMISSIVE",
+          "for": "SELECT",
+          "to": [
+            "sf_app"
+          ],
+          "using": "public.papel_atual() = 'administrador'"
+        },
+        "contratos_cadastrar": {
+          "name": "contratos_cadastrar",
+          "as": "PERMISSIVE",
+          "for": "INSERT",
+          "to": [
+            "sf_app"
+          ],
+          "withCheck": "public.papel_atual() = 'administrador'"
+        },
+        "contratos_alterar": {
+          "name": "contratos_alterar",
+          "as": "PERMISSIVE",
+          "for": "UPDATE",
+          "to": [
+            "sf_app"
+          ],
+          "using": "public.papel_atual() = 'administrador'",
+          "withCheck": "public.papel_atual() = 'administrador'"
+        }
+      },
+      "checkConstraints": {
+        "contratos_valores_validos": {
+          "name": "contratos_valores_validos",
+          "value": "\"contratos\".\"valor_centavos\" >= 0 and \"contratos\".\"usuarios_extras\" >= 0 and \"contratos\".\"valor_usuario_extra_centavos\" >= 0 and (\"contratos\".\"investimento_anuncios_centavos\" is null or \"contratos\".\"investimento_anuncios_centavos\" >= 0)"
+        },
+        "contratos_vencimento_valido": {
+          "name": "contratos_vencimento_valido",
+          "value": "\"contratos\".\"dia_vencimento\" between 1 and 28"
+        },
+        "contratos_fim_depois_inicio": {
+          "name": "contratos_fim_depois_inicio",
+          "value": "\"contratos\".\"fim\" is null or \"contratos\".\"fim\" >= \"contratos\".\"inicio\""
+        }
+      },
+      "isRLSEnabled": true
+    },
+    "public.despesas": {
+      "name": "despesas",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "recorrente_id": {
+          "name": "recorrente_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "categoria_id": {
+          "name": "categoria_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "descricao": {
+          "name": "descricao",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "fornecedor": {
+          "name": "fornecedor",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "competencia": {
+          "name": "competencia",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "vencimento": {
+          "name": "vencimento",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "valor_centavos": {
+          "name": "valor_centavos",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "pago_em": {
+          "name": "pago_em",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "valor_pago_centavos": {
+          "name": "valor_pago_centavos",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "forma_pagamento": {
+          "name": "forma_pagamento",
+          "type": "forma_recebimento",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "observacao": {
+          "name": "observacao",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "cancelada_em": {
+          "name": "cancelada_em",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "motivo_cancelamento": {
+          "name": "motivo_cancelamento",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "texto_busca": {
+          "name": "texto_busca",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "''"
+        },
+        "criado_por": {
+          "name": "criado_por",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "atualizado_por": {
+          "name": "atualizado_por",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "criado_em": {
+          "name": "criado_em",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "atualizado_em": {
+          "name": "atualizado_em",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "despesas_recorrente_mes_unico": {
+          "name": "despesas_recorrente_mes_unico",
+          "columns": [
+            {
+              "expression": "recorrente_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "competencia",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "with": {},
+          "method": "btree",
+          "where": "\"despesas\".\"recorrente_id\" is not null",
+          "concurrently": false
+        },
+        "despesas_vencimento_idx": {
+          "name": "despesas_vencimento_idx",
+          "columns": [
+            {
+              "expression": "vencimento",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "with": {},
+          "method": "btree",
+          "concurrently": false
+        },
+        "despesas_busca_idx": {
+          "name": "despesas_busca_idx",
+          "columns": [
+            {
+              "expression": "\"texto_busca\" gin_trgm_ops",
+              "isExpression": true,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "with": {},
+          "method": "gin",
+          "concurrently": false
+        }
+      },
+      "foreignKeys": {
+        "despesas_recorrente_id_despesas_recorrentes_id_fk": {
+          "name": "despesas_recorrente_id_despesas_recorrentes_id_fk",
+          "tableFrom": "despesas",
+          "columnsFrom": [
+            "recorrente_id"
+          ],
+          "tableTo": "despesas_recorrentes",
+          "columnsTo": [
+            "id"
+          ],
+          "onUpdate": "no action",
+          "onDelete": "restrict"
+        },
+        "despesas_categoria_id_categorias_despesa_id_fk": {
+          "name": "despesas_categoria_id_categorias_despesa_id_fk",
+          "tableFrom": "despesas",
+          "columnsFrom": [
+            "categoria_id"
+          ],
+          "tableTo": "categorias_despesa",
+          "columnsTo": [
+            "id"
+          ],
+          "onUpdate": "no action",
+          "onDelete": "restrict"
+        },
+        "despesas_criado_por_usuarios_id_fk": {
+          "name": "despesas_criado_por_usuarios_id_fk",
+          "tableFrom": "despesas",
+          "columnsFrom": [
+            "criado_por"
+          ],
+          "tableTo": "usuarios",
+          "schemaTo": "autenticacao",
+          "columnsTo": [
+            "id"
+          ],
+          "onUpdate": "no action",
+          "onDelete": "set null"
+        },
+        "despesas_atualizado_por_usuarios_id_fk": {
+          "name": "despesas_atualizado_por_usuarios_id_fk",
+          "tableFrom": "despesas",
+          "columnsFrom": [
+            "atualizado_por"
+          ],
+          "tableTo": "usuarios",
+          "schemaTo": "autenticacao",
+          "columnsTo": [
+            "id"
+          ],
+          "onUpdate": "no action",
+          "onDelete": "set null"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {
+        "despesas_ler": {
+          "name": "despesas_ler",
+          "as": "PERMISSIVE",
+          "for": "SELECT",
+          "to": [
+            "sf_app"
+          ],
+          "using": "public.papel_atual() = 'administrador'"
+        },
+        "despesas_cadastrar": {
+          "name": "despesas_cadastrar",
+          "as": "PERMISSIVE",
+          "for": "INSERT",
+          "to": [
+            "sf_app"
+          ],
+          "withCheck": "public.papel_atual() = 'administrador'"
+        },
+        "despesas_alterar": {
+          "name": "despesas_alterar",
+          "as": "PERMISSIVE",
+          "for": "UPDATE",
+          "to": [
+            "sf_app"
+          ],
+          "using": "public.papel_atual() = 'administrador'",
+          "withCheck": "public.papel_atual() = 'administrador'"
+        }
+      },
+      "checkConstraints": {
+        "despesas_valores_validos": {
+          "name": "despesas_valores_validos",
+          "value": "\"despesas\".\"valor_centavos\" >= 0 and (\"despesas\".\"valor_pago_centavos\" is null or \"despesas\".\"valor_pago_centavos\" >= 0)"
+        },
+        "despesas_pagamento_completo": {
+          "name": "despesas_pagamento_completo",
+          "value": "(\"despesas\".\"pago_em\" is null) = (\"despesas\".\"forma_pagamento\" is null) and (\"despesas\".\"pago_em\" is null) = (\"despesas\".\"valor_pago_centavos\" is null)"
+        },
+        "despesas_paga_ou_cancelada": {
+          "name": "despesas_paga_ou_cancelada",
+          "value": "not (\"despesas\".\"pago_em\" is not null and \"despesas\".\"cancelada_em\" is not null)"
+        },
+        "despesas_recorrente_coerente": {
+          "name": "despesas_recorrente_coerente",
+          "value": "(\"despesas\".\"recorrente_id\" is null) = (\"despesas\".\"competencia\" is null)"
+        },
+        "despesas_descricao_preenchida": {
+          "name": "despesas_descricao_preenchida",
+          "value": "length(trim(\"despesas\".\"descricao\")) > 0"
+        }
+      },
+      "isRLSEnabled": true
+    },
+    "public.despesas_recorrentes": {
+      "name": "despesas_recorrentes",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "descricao": {
+          "name": "descricao",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "categoria_id": {
+          "name": "categoria_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "fornecedor": {
+          "name": "fornecedor",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "valor_centavos": {
+          "name": "valor_centavos",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "dia_vencimento": {
+          "name": "dia_vencimento",
+          "type": "smallint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "inicio": {
+          "name": "inicio",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "ultimo_mes": {
+          "name": "ultimo_mes",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "observacao": {
+          "name": "observacao",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "texto_busca": {
+          "name": "texto_busca",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "''"
+        },
+        "criado_por": {
+          "name": "criado_por",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "atualizado_por": {
+          "name": "atualizado_por",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "criado_em": {
+          "name": "criado_em",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "atualizado_em": {
+          "name": "atualizado_em",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "despesas_recorrentes_categoria_id_categorias_despesa_id_fk": {
+          "name": "despesas_recorrentes_categoria_id_categorias_despesa_id_fk",
+          "tableFrom": "despesas_recorrentes",
+          "columnsFrom": [
+            "categoria_id"
+          ],
+          "tableTo": "categorias_despesa",
+          "columnsTo": [
+            "id"
+          ],
+          "onUpdate": "no action",
+          "onDelete": "restrict"
+        },
+        "despesas_recorrentes_criado_por_usuarios_id_fk": {
+          "name": "despesas_recorrentes_criado_por_usuarios_id_fk",
+          "tableFrom": "despesas_recorrentes",
+          "columnsFrom": [
+            "criado_por"
+          ],
+          "tableTo": "usuarios",
+          "schemaTo": "autenticacao",
+          "columnsTo": [
+            "id"
+          ],
+          "onUpdate": "no action",
+          "onDelete": "set null"
+        },
+        "despesas_recorrentes_atualizado_por_usuarios_id_fk": {
+          "name": "despesas_recorrentes_atualizado_por_usuarios_id_fk",
+          "tableFrom": "despesas_recorrentes",
+          "columnsFrom": [
+            "atualizado_por"
+          ],
+          "tableTo": "usuarios",
+          "schemaTo": "autenticacao",
+          "columnsTo": [
+            "id"
+          ],
+          "onUpdate": "no action",
+          "onDelete": "set null"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {
+        "despesas_recorrentes_ler": {
+          "name": "despesas_recorrentes_ler",
+          "as": "PERMISSIVE",
+          "for": "SELECT",
+          "to": [
+            "sf_app"
+          ],
+          "using": "public.papel_atual() = 'administrador'"
+        },
+        "despesas_recorrentes_cadastrar": {
+          "name": "despesas_recorrentes_cadastrar",
+          "as": "PERMISSIVE",
+          "for": "INSERT",
+          "to": [
+            "sf_app"
+          ],
+          "withCheck": "public.papel_atual() = 'administrador'"
+        },
+        "despesas_recorrentes_alterar": {
+          "name": "despesas_recorrentes_alterar",
+          "as": "PERMISSIVE",
+          "for": "UPDATE",
+          "to": [
+            "sf_app"
+          ],
+          "using": "public.papel_atual() = 'administrador'",
+          "withCheck": "public.papel_atual() = 'administrador'"
+        }
+      },
+      "checkConstraints": {
+        "despesas_recorrentes_valor_valido": {
+          "name": "despesas_recorrentes_valor_valido",
+          "value": "\"despesas_recorrentes\".\"valor_centavos\" >= 0"
+        },
+        "despesas_recorrentes_dia_valido": {
+          "name": "despesas_recorrentes_dia_valido",
+          "value": "\"despesas_recorrentes\".\"dia_vencimento\" between 1 and 28"
+        },
+        "despesas_recorrentes_meses_validos": {
+          "name": "despesas_recorrentes_meses_validos",
+          "value": "extract(day from \"despesas_recorrentes\".\"inicio\") = 1 and (\"despesas_recorrentes\".\"ultimo_mes\" is null or (extract(day from \"despesas_recorrentes\".\"ultimo_mes\") = 1 and \"despesas_recorrentes\".\"ultimo_mes\" >= \"despesas_recorrentes\".\"inicio\"))"
+        },
+        "despesas_recorrentes_descricao_preenchida": {
+          "name": "despesas_recorrentes_descricao_preenchida",
+          "value": "length(trim(\"despesas_recorrentes\".\"descricao\")) > 0"
+        }
+      },
+      "isRLSEnabled": true
+    },
+    "public.historico_status": {
+      "name": "historico_status",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "cliente_id": {
+          "name": "cliente_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "status_anterior": {
+          "name": "status_anterior",
+          "type": "status_cliente",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "status_novo": {
+          "name": "status_novo",
+          "type": "status_cliente",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "data": {
+          "name": "data",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "motivo_tipo": {
+          "name": "motivo_tipo",
+          "type": "motivo_saida",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "motivo": {
+          "name": "motivo",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "criado_por": {
+          "name": "criado_por",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "criado_em": {
+          "name": "criado_em",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "historico_cliente_idx": {
+          "name": "historico_cliente_idx",
+          "columns": [
+            {
+              "expression": "cliente_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "data",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "criado_em",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "with": {},
+          "method": "btree",
+          "concurrently": false
+        }
+      },
+      "foreignKeys": {
+        "historico_status_cliente_id_clientes_id_fk": {
+          "name": "historico_status_cliente_id_clientes_id_fk",
+          "tableFrom": "historico_status",
+          "columnsFrom": [
+            "cliente_id"
+          ],
+          "tableTo": "clientes",
+          "columnsTo": [
+            "id"
+          ],
+          "onUpdate": "no action",
+          "onDelete": "restrict"
+        },
+        "historico_status_criado_por_usuarios_id_fk": {
+          "name": "historico_status_criado_por_usuarios_id_fk",
+          "tableFrom": "historico_status",
+          "columnsFrom": [
+            "criado_por"
+          ],
+          "tableTo": "usuarios",
+          "schemaTo": "autenticacao",
+          "columnsTo": [
+            "id"
+          ],
+          "onUpdate": "no action",
+          "onDelete": "set null"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {
+        "historico_ler": {
+          "name": "historico_ler",
+          "as": "PERMISSIVE",
+          "for": "SELECT",
+          "to": [
+            "sf_app"
+          ],
+          "using": "public.papel_atual() is not null"
+        },
+        "historico_registrar": {
+          "name": "historico_registrar",
+          "as": "PERMISSIVE",
+          "for": "INSERT",
+          "to": [
+            "sf_app"
+          ],
+          "withCheck": "public.papel_atual() in ('administrador', 'gestor')"
+        }
+      },
+      "checkConstraints": {},
+      "isRLSEnabled": true
+    },
+    "public.itens_checklist": {
+      "name": "itens_checklist",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "checklist_id": {
+          "name": "checklist_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "titulo": {
+          "name": "titulo",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "ordem": {
+          "name": "ordem",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "prazo": {
+          "name": "prazo",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "feito_em": {
+          "name": "feito_em",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "observacao": {
+          "name": "observacao",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "atualizado_por": {
+          "name": "atualizado_por",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "atualizado_em": {
+          "name": "atualizado_em",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "itens_checklist_checklist_idx": {
+          "name": "itens_checklist_checklist_idx",
+          "columns": [
+            {
+              "expression": "checklist_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "ordem",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "with": {},
+          "method": "btree",
+          "concurrently": false
+        }
+      },
+      "foreignKeys": {
+        "itens_checklist_checklist_id_checklists_id_fk": {
+          "name": "itens_checklist_checklist_id_checklists_id_fk",
+          "tableFrom": "itens_checklist",
+          "columnsFrom": [
+            "checklist_id"
+          ],
+          "tableTo": "checklists",
+          "columnsTo": [
+            "id"
+          ],
+          "onUpdate": "no action",
+          "onDelete": "restrict"
+        },
+        "itens_checklist_atualizado_por_usuarios_id_fk": {
+          "name": "itens_checklist_atualizado_por_usuarios_id_fk",
+          "tableFrom": "itens_checklist",
+          "columnsFrom": [
+            "atualizado_por"
+          ],
+          "tableTo": "usuarios",
+          "schemaTo": "autenticacao",
+          "columnsTo": [
+            "id"
+          ],
+          "onUpdate": "no action",
+          "onDelete": "set null"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {
+        "itens_checklist_ler": {
+          "name": "itens_checklist_ler",
+          "as": "PERMISSIVE",
+          "for": "SELECT",
+          "to": [
+            "sf_app"
+          ],
+          "using": "public.papel_atual() is not null"
+        },
+        "itens_checklist_cadastrar": {
+          "name": "itens_checklist_cadastrar",
+          "as": "PERMISSIVE",
+          "for": "INSERT",
+          "to": [
+            "sf_app"
+          ],
+          "withCheck": "public.papel_atual() in ('administrador', 'gestor')"
+        },
+        "itens_checklist_alterar": {
+          "name": "itens_checklist_alterar",
+          "as": "PERMISSIVE",
+          "for": "UPDATE",
+          "to": [
+            "sf_app"
+          ],
+          "using": "public.papel_atual() in ('administrador', 'gestor')",
+          "withCheck": "public.papel_atual() in ('administrador', 'gestor')"
+        }
+      },
+      "checkConstraints": {
+        "itens_checklist_titulo_preenchido": {
+          "name": "itens_checklist_titulo_preenchido",
+          "value": "length(trim(\"itens_checklist\".\"titulo\")) > 0"
+        }
+      },
+      "isRLSEnabled": true
+    },
+    "public.itens_modelo": {
+      "name": "itens_modelo",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "fase": {
+          "name": "fase",
+          "type": "fase_checklist",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "titulo": {
+          "name": "titulo",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "prazo_dias": {
+          "name": "prazo_dias",
+          "type": "smallint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "ordem": {
+          "name": "ordem",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "ativo": {
+          "name": "ativo",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": true
+        },
+        "criado_em": {
+          "name": "criado_em",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "atualizado_em": {
+          "name": "atualizado_em",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "itens_modelo_fase_idx": {
+          "name": "itens_modelo_fase_idx",
+          "columns": [
+            {
+              "expression": "fase",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "ordem",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "with": {},
+          "method": "btree",
+          "concurrently": false
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {
+        "itens_modelo_ler": {
+          "name": "itens_modelo_ler",
+          "as": "PERMISSIVE",
+          "for": "SELECT",
+          "to": [
+            "sf_app"
+          ],
+          "using": "public.papel_atual() is not null"
+        },
+        "itens_modelo_cadastrar": {
+          "name": "itens_modelo_cadastrar",
+          "as": "PERMISSIVE",
+          "for": "INSERT",
+          "to": [
+            "sf_app"
+          ],
+          "withCheck": "public.papel_atual() in ('administrador', 'gestor')"
+        },
+        "itens_modelo_alterar": {
+          "name": "itens_modelo_alterar",
+          "as": "PERMISSIVE",
+          "for": "UPDATE",
+          "to": [
+            "sf_app"
+          ],
+          "using": "public.papel_atual() in ('administrador', 'gestor')",
+          "withCheck": "public.papel_atual() in ('administrador', 'gestor')"
+        }
+      },
+      "checkConstraints": {
+        "itens_modelo_prazo_valido": {
+          "name": "itens_modelo_prazo_valido",
+          "value": "\"itens_modelo\".\"prazo_dias\" between 0 and 365"
+        },
+        "itens_modelo_titulo_preenchido": {
+          "name": "itens_modelo_titulo_preenchido",
+          "value": "length(trim(\"itens_modelo\".\"titulo\")) > 0"
+        }
+      },
+      "isRLSEnabled": true
+    },
+    "public.perfis": {
+      "name": "perfis",
+      "schema": "",
+      "columns": {
+        "usuario_id": {
+          "name": "usuario_id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "nome": {
+          "name": "nome",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "papel": {
+          "name": "papel",
+          "type": "papel_usuario",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'leitura'"
+        },
+        "ativo": {
+          "name": "ativo",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": true
+        },
+        "criado_em": {
+          "name": "criado_em",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "atualizado_em": {
+          "name": "atualizado_em",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "perfis_usuario_id_usuarios_id_fk": {
+          "name": "perfis_usuario_id_usuarios_id_fk",
+          "tableFrom": "perfis",
+          "columnsFrom": [
+            "usuario_id"
+          ],
+          "tableTo": "usuarios",
+          "schemaTo": "autenticacao",
+          "columnsTo": [
+            "id"
+          ],
+          "onUpdate": "no action",
+          "onDelete": "cascade"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {
+        "perfis_ler": {
+          "name": "perfis_ler",
+          "as": "PERMISSIVE",
+          "for": "SELECT",
+          "to": [
+            "sf_app"
+          ],
+          "using": "\"perfis\".\"usuario_id\" = current_setting('app.usuario_id', true) or public.e_administrador()"
+        }
+      },
+      "checkConstraints": {},
+      "isRLSEnabled": true
+    },
+    "public.servicos": {
+      "name": "servicos",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "nome": {
+          "name": "nome",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "tipo": {
+          "name": "tipo",
+          "type": "tipo_servico",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "preco_centavos": {
+          "name": "preco_centavos",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "a_partir_de": {
+          "name": "a_partir_de",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "ativo": {
+          "name": "ativo",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": true
+        },
+        "criado_em": {
+          "name": "criado_em",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "atualizado_em": {
+          "name": "atualizado_em",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "servicos_nome_unico": {
+          "name": "servicos_nome_unico",
+          "columns": [
+            {
+              "expression": "lower(\"nome\")",
+              "isExpression": true,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "with": {},
+          "method": "btree",
+          "concurrently": false
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {
+        "servicos_ler": {
+          "name": "servicos_ler",
+          "as": "PERMISSIVE",
+          "for": "SELECT",
+          "to": [
+            "sf_app"
+          ],
+          "using": "public.papel_atual() = 'administrador'"
+        },
+        "servicos_cadastrar": {
+          "name": "servicos_cadastrar",
+          "as": "PERMISSIVE",
+          "for": "INSERT",
+          "to": [
+            "sf_app"
+          ],
+          "withCheck": "public.papel_atual() = 'administrador'"
+        },
+        "servicos_alterar": {
+          "name": "servicos_alterar",
+          "as": "PERMISSIVE",
+          "for": "UPDATE",
+          "to": [
+            "sf_app"
+          ],
+          "using": "public.papel_atual() = 'administrador'",
+          "withCheck": "public.papel_atual() = 'administrador'"
+        }
+      },
+      "checkConstraints": {
+        "servicos_preco_valido": {
+          "name": "servicos_preco_valido",
+          "value": "\"servicos\".\"preco_centavos\" is null or \"servicos\".\"preco_centavos\" >= 0"
+        },
+        "servicos_nome_preenchido": {
+          "name": "servicos_nome_preenchido",
+          "value": "length(trim(\"servicos\".\"nome\")) > 0"
+        }
+      },
+      "isRLSEnabled": true
+    },
+    "autenticacao.usuarios": {
+      "name": "usuarios",
+      "schema": "autenticacao",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "nome": {
+          "name": "nome",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "email": {
+          "name": "email",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "email_verificado": {
+          "name": "email_verificado",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "imagem": {
+          "name": "imagem",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "criado_em": {
+          "name": "criado_em",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "atualizado_em": {
+          "name": "atualizado_em",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "usuarios_email_unique": {
+          "name": "usuarios_email_unique",
+          "columns": [
+            "email"
+          ],
+          "nullsNotDistinct": false
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.vendas_avulsas": {
+      "name": "vendas_avulsas",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "cliente_id": {
+          "name": "cliente_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "servico_id": {
+          "name": "servico_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "valor_centavos": {
+          "name": "valor_centavos",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "data": {
+          "name": "data",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "parcelas": {
+          "name": "parcelas",
+          "type": "smallint",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 1
+        },
+        "observacao": {
+          "name": "observacao",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "cancelada_em": {
+          "name": "cancelada_em",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "motivo_cancelamento": {
+          "name": "motivo_cancelamento",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "criado_por": {
+          "name": "criado_por",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "criado_em": {
+          "name": "criado_em",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "vendas_cliente_idx": {
+          "name": "vendas_cliente_idx",
+          "columns": [
+            {
+              "expression": "cliente_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "data",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "with": {},
+          "method": "btree",
+          "concurrently": false
+        }
+      },
+      "foreignKeys": {
+        "vendas_avulsas_cliente_id_clientes_id_fk": {
+          "name": "vendas_avulsas_cliente_id_clientes_id_fk",
+          "tableFrom": "vendas_avulsas",
+          "columnsFrom": [
+            "cliente_id"
+          ],
+          "tableTo": "clientes",
+          "columnsTo": [
+            "id"
+          ],
+          "onUpdate": "no action",
+          "onDelete": "restrict"
+        },
+        "vendas_avulsas_servico_id_servicos_id_fk": {
+          "name": "vendas_avulsas_servico_id_servicos_id_fk",
+          "tableFrom": "vendas_avulsas",
+          "columnsFrom": [
+            "servico_id"
+          ],
+          "tableTo": "servicos",
+          "columnsTo": [
+            "id"
+          ],
+          "onUpdate": "no action",
+          "onDelete": "restrict"
+        },
+        "vendas_avulsas_criado_por_usuarios_id_fk": {
+          "name": "vendas_avulsas_criado_por_usuarios_id_fk",
+          "tableFrom": "vendas_avulsas",
+          "columnsFrom": [
+            "criado_por"
+          ],
+          "tableTo": "usuarios",
+          "schemaTo": "autenticacao",
+          "columnsTo": [
+            "id"
+          ],
+          "onUpdate": "no action",
+          "onDelete": "set null"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {
+        "vendas_avulsas_ler": {
+          "name": "vendas_avulsas_ler",
+          "as": "PERMISSIVE",
+          "for": "SELECT",
+          "to": [
+            "sf_app"
+          ],
+          "using": "public.papel_atual() = 'administrador'"
+        },
+        "vendas_avulsas_cadastrar": {
+          "name": "vendas_avulsas_cadastrar",
+          "as": "PERMISSIVE",
+          "for": "INSERT",
+          "to": [
+            "sf_app"
+          ],
+          "withCheck": "public.papel_atual() = 'administrador'"
+        },
+        "vendas_avulsas_alterar": {
+          "name": "vendas_avulsas_alterar",
+          "as": "PERMISSIVE",
+          "for": "UPDATE",
+          "to": [
+            "sf_app"
+          ],
+          "using": "public.papel_atual() = 'administrador'",
+          "withCheck": "public.papel_atual() = 'administrador'"
+        }
+      },
+      "checkConstraints": {
+        "vendas_valor_valido": {
+          "name": "vendas_valor_valido",
+          "value": "\"vendas_avulsas\".\"valor_centavos\" >= 0"
+        },
+        "vendas_parcelas_validas": {
+          "name": "vendas_parcelas_validas",
+          "value": "\"vendas_avulsas\".\"parcelas\" between 1 and 24"
+        }
+      },
+      "isRLSEnabled": true
+    }
+  },
+  "enums": {
+    "public.fase_checklist": {
+      "name": "fase_checklist",
+      "schema": "public",
+      "values": [
+        "onboarding",
+        "implantacao"
+      ]
+    },
+    "public.forma_recebimento": {
+      "name": "forma_recebimento",
+      "schema": "public",
+      "values": [
+        "pix",
+        "boleto",
+        "cartao",
+        "transferencia",
+        "dinheiro"
+      ]
+    },
+    "public.motivo_saida": {
+      "name": "motivo_saida",
+      "schema": "public",
+      "values": [
+        "preco",
+        "resultado",
+        "atendimento",
+        "encerrou_negocio",
+        "internalizou",
+        "outro"
+      ]
+    },
+    "public.origem_cliente": {
+      "name": "origem_cliente",
+      "schema": "public",
+      "values": [
+        "indicacao",
+        "anuncio",
+        "organico",
+        "outro"
+      ]
+    },
+    "public.origem_cobranca": {
+      "name": "origem_cobranca",
+      "schema": "public",
+      "values": [
+        "contrato",
+        "venda",
+        "manual"
+      ]
+    },
+    "public.papel_usuario": {
+      "name": "papel_usuario",
+      "schema": "public",
+      "values": [
+        "administrador",
+        "gestor",
+        "leitura"
+      ]
+    },
+    "public.status_cliente": {
+      "name": "status_cliente",
+      "schema": "public",
+      "values": [
+        "prospecto",
+        "prestes_a_comecar",
+        "onboarding",
+        "implantacao",
+        "ativo",
+        "pausado",
+        "aviso_previo",
+        "cancelado"
+      ]
+    },
+    "public.tipo_servico": {
+      "name": "tipo_servico",
+      "schema": "public",
+      "values": [
+        "plano",
+        "adicional",
+        "avulso"
+      ]
+    }
+  },
+  "schemas": {
+    "autenticacao": "autenticacao"
+  },
+  "views": {},
+  "sequences": {},
+  "roles": {},
+  "policies": {},
+  "_meta": {
+    "columns": {},
+    "schemas": {},
+    "tables": {}
+  }
+}

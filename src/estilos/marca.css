@@ -1,0 +1,176 @@
+/*
+ * Identidade visual da Assessoria Sales Fuel — fonte única de cores, fontes e formas do sistema.
+ * Valores tirados de "C:\Edição com IA\Estilo\tokens.json" (versão 2.0).
+ * Para mudar uma cor no sistema inteiro, mude só aqui.
+ */
+
+:root {
+  /* Marca */
+  --marca-azul: #0b6bff;
+  --marca-azul-profundo: #0a3fd6;
+  --marca-ciano: #00e0ee;
+  --marca-degrade: linear-gradient(110deg, #0a3fd6 0%, #0b6bff 45%, #00e0ee 100%);
+
+  /* Base (modo claro) */
+  --background: #f4f6fa; /* fundo */
+  --foreground: #0e1726; /* texto */
+  --card: #ffffff; /* superfície */
+  --card-foreground: #0e1726;
+  --popover: #ffffff;
+  --popover-foreground: #0e1726;
+  --primary: #0b6bff; /* destaque */
+  --primary-foreground: #ffffff;
+  --secondary: #ebeef4; /* superfície 2 */
+  --secondary-foreground: #0e1726;
+  --muted: #ebeef4;
+  --muted-foreground: #4a5568; /* texto 2 */
+  --accent: #e3edff; /* destaque suave */
+  --accent-foreground: #0a3fd6; /* destaque texto */
+  --destructive: #d63a3f;
+  --border: #dce1ea;
+  --input: #ccd3df;
+  --ring: #0b6bff;
+  --texto-3: #5f6a7d; /* rótulos (escurecido do guia de vídeo para leitura em telas) */
+  --positivo: #1e9e6a;
+  --negativo: #e0464a;
+  --positivo-texto: #147a50; /* verde para texto (contraste de leitura) */
+  --negativo-texto: #c0392f; /* vermelho para texto (contraste de leitura) */
+
+  /* Gráficos */
+  --chart-1: #0b6bff;
+  --chart-2: #0e1726;
+  --chart-3: #a3adbf;
+  --chart-4: #00c8e0;
+  --chart-5: #6a7fa8;
+  /* Séries dos gráficos (Parte 14), conferidas para daltonismo (validador do dataviz).
+     Fluxo: entrou · saiu · lucro. MRR: novos · aumentos · reduções · cancelamentos. */
+  --grafico-entrou: #0b6bff;
+  --grafico-saiu: #e8590c;
+  --grafico-entrou-previsto: #8db8ff; /* a receber: mesmo azul, mais claro */
+  --grafico-saiu-previsto: #f4ad86; /* a pagar: mesmo laranja, mais claro */
+  --grafico-impostos: #8a94a6; /* impostos estimados: cinza */
+  --grafico-previsao: #f6f8fb; /* fundo dos meses futuros */
+  --grafico-lucro: #0f9d6e; /* verde: separado do azul para daltônicos (validador) */
+  --grafico-grade: #eef1f6; /* linhas da grade */
+  --grafico-base: #c9d0dc; /* linha do zero e linha do mouse */
+  --grafico-trilho: #eef1f6; /* fundo das barras deitadas */
+
+  /* Formas */
+  --radius: 0.75rem;
+  --sombra-cartao: 0 1px 2px rgb(14 23 38 / 0.05), 0 8px 24px rgb(14 23 38 / 0.06);
+
+  /* Status do cliente: fundo suave / texto / ponto */
+  --status-prospecto-fundo: #ebeef4;
+  --status-prospecto-texto: #4a5568;
+  --status-prospecto-ponto: #8a94a6;
+
+  --status-prestes-fundo: #dcf6f9;
+  --status-prestes-texto: #0b6672;
+  --status-prestes-ponto: #00b8cc;
+
+  --status-onboarding-fundo: #e3edff;
+  --status-onboarding-texto: #0a3fd6;
+  --status-onboarding-ponto: #0b6bff;
+
+  --status-implantacao-fundo: #eae8ff;
+  --status-implantacao-texto: #4635c2;
+  --status-implantacao-ponto: #6d5cf0;
+
+  --status-ativo-fundo: #dcf3e8;
+  --status-ativo-texto: #12704a;
+  --status-ativo-ponto: #1e9e6a;
+
+  --status-pausado-fundo: #fff3d1;
+  --status-pausado-texto: #855400;
+  --status-pausado-ponto: #e0a100;
+
+  --status-aviso-fundo: #ffe7d6;
+  --status-aviso-texto: #a13d08;
+  --status-aviso-ponto: #f07122;
+
+  --status-cancelado-fundo: #fde2e3;
+  --status-cancelado-texto: #b02227;
+  --status-cancelado-ponto: #e0464a;
+}
+
+@theme inline {
+  /* Fontes */
+  --font-sans: var(--fonte-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-titulo: var(--fonte-outfit), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--fonte-outfit), ui-sans-serif, system-ui, sans-serif;
+
+  /*
+   * Tamanhos de texto do sistema inteiro (pedido do dono em 26/11/2026: letras maiores).
+   * Cada degrau ~1 a 2 px acima do padrão do Tailwind; espaçamentos continuam os mesmos.
+   */
+  --text-xs: 0.8125rem; /* 13 px (padrão 12) */
+  --text-xs--line-height: 1.15rem;
+  --text-sm: 0.9375rem; /* 15 px (padrão 14) */
+  --text-sm--line-height: 1.375rem;
+  --text-base: 1.0625rem; /* 17 px (padrão 16) */
+  --text-base--line-height: 1.6rem;
+  --text-lg: 1.1875rem; /* 19 px (padrão 18) */
+  --text-lg--line-height: 1.75rem;
+  --text-xl: 1.375rem; /* 22 px (padrão 20) */
+  --text-xl--line-height: 1.875rem;
+  --text-2xl: 1.625rem; /* 26 px (padrão 24) */
+  --text-2xl--line-height: 2.125rem;
+  --text-3xl: 2rem; /* 32 px (padrão 30) */
+  --text-3xl--line-height: 2.5rem;
+
+  /* Cores usadas pelos componentes */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-texto-3: var(--texto-3);
+  --color-positivo: var(--positivo);
+  --color-negativo: var(--negativo);
+  --color-positivo-texto: var(--positivo-texto);
+  --color-negativo-texto: var(--negativo-texto);
+  --color-marca-azul: var(--marca-azul);
+  --color-marca-azul-profundo: var(--marca-azul-profundo);
+  --color-marca-ciano: var(--marca-ciano);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  /* Cantos */
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.33);
+  --radius-2xl: calc(var(--radius) * 1.66);
+  --radius-3xl: calc(var(--radius) * 2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+
+  /* Sombra */
+  --shadow-cartao: var(--sombra-cartao);
+}
+
+@utility bg-degrade-marca {
+  background-image: var(--marca-degrade);
+}
+
+@utility texto-degrade-marca {
+  background-image: var(--marca-degrade);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}

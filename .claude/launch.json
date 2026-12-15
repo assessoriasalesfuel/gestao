@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "sf-gestao",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "dev"],
+      "port": 3000
+    },
+    {
+      "name": "sf-rapido",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": ["next", "start", "-H", "127.0.0.1", "-p", "3456"],
+      "port": 3456
+    }
+  ]
+}

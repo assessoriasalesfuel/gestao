@@ -1,0 +1,2 @@
+CREATE POLICY "itens_modelo_apagar" ON "itens_modelo" AS PERMISSIVE FOR DELETE TO "sf_app" USING (public.papel_atual() in ('administrador', 'gestor'));--> statement-breakpoint
+GRANT DELETE ON public.itens_modelo TO sf_app;
