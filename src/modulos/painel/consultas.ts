@@ -7,6 +7,43 @@ import type { OrigemCliente } from "@/modulos/clientes/opcoes";
 
 /** Consultas do Painel inicial (Parte 13): só lê o que os outros módulos já guardam. */
 
+/** Status que contam como "carteira" (cliente com serviço em andamento). */
+const NA_CARTEIRA = sql.raw("('onboarding', 'implantacao', 'ativo', 'pausado', 'aviso_previo')");
+
+/** Fotografia de hoje: clientes por etapa, por segmento e receita recorrente por plano. */
+export async function composicaoDaCarteira(usuario: UsuarioLogado, hoje: string) {
+  return comUsuario(usuario.id, async (tx) => {
+    const etapas = await tx.execute(sql`
+      select status::text as status, count(*)::int as total from clientes
+       where excluido_em is null and status::text <> 'prospecto' and status::text <> 'cancelado'
+       group by status`);
+    const segmentos = await tx.execute(sql`
+      select coalesce(segmento, 'Sem segmento') as segmento, count(*)::int as total from clientes
+       where excluido_em is null and status in ${NA_CARTEIRA}
+       group by 1 order by 2 desc, 1`);
+    const planos = await tx.execute(sql`
+      select coalesce(s.nome, 'Sem plano') as plano, count(*)::int as clientes,
+             sum(ct.valor_centavos + ct.usuarios_extras * ct.valor_usuario_extra_centavos)::bigint as centavos
+        from contratos ct
+        join clientes c on c.id = ct.cliente_id and c.excluido_em is null
+        left join servicos s on s.id = ct.plano_id
+       where ct.inicio <= ${hoje}::date and (ct.fim is null or ct.fim > ${hoje}::date)
+         and public.paga_em(c.id, ${hoje}::date)
+         and (c.aviso_previo_fim is null or c.aviso_previo_fim >= ${hoje}::date)
+       group by 1 order by 3 desc`);
+    return {
+      etapas: Object.fromEntries(
+        (etapas.rows as { status: StatusCliente; total: number }[]).map((l) => [l.status, l.total]),
+      ) as Partial<Record<StatusCliente, number>>,
+      segmentos: segmentos.rows as { segmento: string; total: number }[],
+      planos: (planos.rows as { plano: string; clientes: number; centavos: string }[]).map((l) => ({
+        ...l,
+        centavos: Number(l.centavos),
+      })),
+    };
+  });
+}
+
 /** Clientes na fase com item de checklist atrasado. */
 export async function checklistsAtrasados(usuario: UsuarioLogado, hoje: string) {
   return comUsuario(usuario.id, async (tx) => {

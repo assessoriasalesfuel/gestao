@@ -13,13 +13,13 @@ import {
 } from "lucide-react";
 
 import { Bloco, Indicador, rotuloMes } from "@/componentes/graficos/blocos";
-import { BarrasHorizontais } from "@/componentes/graficos/graficos";
+import { BarrasHorizontais, GraficoMensal } from "@/componentes/graficos/graficos";
 import { Pagina } from "@/componentes/layout/pagina";
 import { AtalhosPeriodo } from "@/componentes/ui/atalhos-periodo";
 import { formatarReais } from "@/lib/dinheiro";
 import { exigirUsuario } from "@/lib/dono";
 import { diasEntre, formatarData, hojeIso, somarDias } from "@/lib/formatacao";
-import { INFO_STATUS_CLIENTE } from "@/lib/status-cliente";
+import { INFO_STATUS_CLIENTE, STATUS_DA_JORNADA } from "@/lib/status-cliente";
 import { INFO_FASE } from "@/modulos/acompanhamento/opcoes";
 import { ROTULO_ORIGEM } from "@/modulos/clientes/opcoes";
 import { garantirCobrancas } from "@/modulos/financeiro/consultas";
@@ -29,6 +29,7 @@ import { INICIO_DOS_DADOS, somarMeses } from "@/modulos/financeiro/opcoes";
 
 import {
   agendaDosProximosDias,
+  composicaoDaCarteira,
   evolucaoCarteira,
   origemDosNovos,
   precisaDeAtencao,
@@ -37,16 +38,20 @@ import {
 } from "./consultas";
 
 const maiorMes = (a: string, b: string) => (a > b ? a : b);
+/** Quantos meses de `de` até `ate` ("AAAA-MM"), sem contar o primeiro. */
+const mesesEntre = (de: string, ate: string) =>
+  (Number(ate.slice(0, 4)) - Number(de.slice(0, 4))) * 12 +
+  Number(ate.slice(5, 7)) -
+  Number(de.slice(5, 7));
 const plural = (n: number, um: string, varios: string) => `${n} ${n === 1 ? um : varios}`;
 
 /**
- * Painel (18/12/2026): o que precisa de mim agora e a saúde da assessoria. Não repete o
- * Financeiro (dinheiro em detalhe) nem a Jornada (clientes por etapa):
- * - Saúde: carteira, receita recorrente (MRR), entradas e saídas, comparadas ao mês anterior.
- * - Precisa de atenção: cobranças e contas atrasadas, checklists atrasados, aviso prévio vencido e
- *   clientes parados demais na mesma etapa (sempre "agora", não depende do período).
- * - Próximos 7 dias: o que vence para receber, pagar e fazer.
- * - De onde vêm os clientes (do período).
+ * Painel (18/12/2026, refeito a pedido do dono: sem espaços vazios, mais métricas e gráficos):
+ * - Números: carteira, receita recorrente (MRR), ticket médio, entraram/saíram (com churn).
+ * - Receita recorrente mês a mês (só depois de 3 meses de dados).
+ * - Grade alinhada (linhas com blocos da mesma altura): Precisa de atenção · Próximos 7 dias ·
+ *   Clientes por etapa · Receita por plano · Clientes por segmento · De onde vêm os clientes.
+ * O período vale para os números; o resto é sempre a fotografia de hoje.
  */
 
 /** Atalhos de período do Painel: valem para a saúde e a origem; o resto é sempre "agora". */
@@ -76,13 +81,24 @@ export async function PaginaPainel({ janela }: { janela?: string }) {
   const base = maiorMes(somarMeses(de, -1), INICIO_DOS_DADOS);
   const fimAgenda = somarDias(hoje, DIAS_AGENDA - 1);
 
-  const [evolucao, rr, atencao, agenda, origens] = await Promise.all([
+  // Gráfico da receita mês a mês só quando já há 3 meses de dados (antes disso seria um ponto só).
+  const mesesDeDados = Math.min(12, mesesEntre(INICIO_DOS_DADOS, ate) + 1);
+  const comHistorico = mesesDeDados >= 3;
+
+  const [evolucao, rr, atencao, agenda, origens, comp] = await Promise.all([
     evolucaoCarteira(usuario, base, ate, hoje),
-    // Só o mês atual e o anterior ao período (para comparar): bem mais rápido que 12 meses.
-    receitaRecorrente(usuario, ate, hoje, Math.min(12, (escolhida.meses || 12) + 1)),
+    // Só os meses necessários (comparar com o mês anterior ou desenhar o gráfico).
+    receitaRecorrente(
+      usuario,
+      ate,
+      hoje,
+      comHistorico ? 12 : Math.min(12, (escolhida.meses || 12) + 1),
+    ),
     precisaDeAtencao(usuario, hoje),
     agendaDosProximosDias(usuario, hoje, fimAgenda),
-    origemDosNovos(usuario, de, ate),
+    // Origem de todos os que já fecharam (num mês sem cliente novo o quadro ficaria vazio).
+    origemDosNovos(usuario, "2000-01", ate),
+    composicaoDaCarteira(usuario, hoje),
   ]);
 
   const atual = evolucao.at(-1) ?? { mes: ate, carteira: 0, novos: 0, saidas: 0 };
@@ -103,17 +119,93 @@ export async function PaginaPainel({ janela }: { janela?: string }) {
   const sinalReais = (v: number) => `${v >= 0 ? "+" : "−"}${formatarReais(Math.abs(v))}`;
   const totalOrigens = origens.reduce((a, o) => a + o.total, 0);
 
+  const totalPlanos = comp.planos.reduce((a, p) => a + p.centavos, 0);
+  const totalSegmentos = comp.segmentos.reduce((a, l) => a + l.total, 0);
+  const historico = rr.meses.filter((m) => m.mes >= INICIO_DOS_DADOS);
+
+  const blocoAtencao = (
+    <Bloco titulo="Precisa de atenção" subtitulo="O que passou do prazo ou parou demais">
+      <ListaAtencao itens={atencao} hoje={hoje} ano={ate.slice(0, 4)} />
+    </Bloco>
+  );
+  const blocoAgenda = (
+    <Bloco titulo="Próximos 7 dias" subtitulo="O que vence para receber, pagar e fazer">
+      <Agenda itens={agenda} hoje={hoje} />
+    </Bloco>
+  );
+  const blocoPlanos = (
+    <Bloco
+      titulo="Receita por plano"
+      destaque={{ valor: formatarReais(totalPlanos), detalhe: "por mês, hoje" }}
+    >
+      <BarrasHorizontais
+        titulo="Receita recorrente por plano"
+        formato="reais"
+        vazio="Nenhum contrato pagando hoje."
+        itens={comp.planos.map((p) => ({
+          rotulo: `${p.plano} · ${plural(p.clientes, "cliente", "clientes")}`,
+          valor: p.centavos,
+          parte: totalPlanos ? p.centavos / totalPlanos : 0,
+        }))}
+      />
+    </Bloco>
+  );
+  const blocoEtapas = (
+    <Bloco titulo="Clientes por etapa" link={{ href: "/clientes/quadro", texto: "Jornada" }}>
+      <BarrasHorizontais
+        titulo="Clientes por etapa da jornada"
+        vazio="Nenhum cliente na jornada."
+        itens={STATUS_DA_JORNADA.map((st) => ({
+          rotulo: INFO_STATUS_CLIENTE[st].rotulo,
+          valor: comp.etapas[st] ?? 0,
+          cor: `var(--status-${INFO_STATUS_CLIENTE[st].cor}-ponto)`,
+          href: `/clientes?status=${st}`,
+        }))}
+      />
+    </Bloco>
+  );
+  const blocoSegmentos = (
+    <Bloco titulo="Clientes por segmento" subtitulo="Carteira de hoje">
+      <BarrasHorizontais
+        titulo="Clientes da carteira por segmento"
+        vazio="Nenhum cliente na carteira."
+        itens={comp.segmentos.slice(0, 8).map((l) => ({
+          rotulo: l.segmento,
+          valor: l.total,
+          parte: totalSegmentos ? l.total / totalSegmentos : 0,
+        }))}
+      />
+    </Bloco>
+  );
+  const blocoOrigem = (
+    <Bloco titulo="De onde vêm os clientes" subtitulo="Todos os clientes que já fecharam">
+      <BarrasHorizontais
+        titulo="Origem dos novos clientes"
+        vazio="Nenhum cliente fechou ainda."
+        itens={origens.map((o) => ({
+          rotulo: ROTULO_ORIGEM[o.origem],
+          valor: o.total,
+          parte: totalOrigens ? o.total / totalOrigens : 0,
+        }))}
+      />
+    </Bloco>
+  );
+
   return (
     <Pagina
       titulo="Painel"
       acoes={<AtalhosPeriodo opcoes={JANELAS} atual={escolhida.valor} endereco="/" />}
     >
-      <div className="flex flex-col gap-6 max-md:gap-3">
+      <div className="flex flex-col gap-5 max-md:gap-3">
         <div className="grid grid-cols-4 gap-5 max-xl:grid-cols-2 max-md:gap-3">
           <Indicador
             rotulo="Clientes na carteira"
             valor={String(atual.carteira)}
-            detalhe={antes ? `${sinal(atual.carteira - antes.carteira)}${desdeBase}` : undefined}
+            detalhe={
+              antes
+                ? `${sinal(atual.carteira - antes.carteira)}${desdeBase}`
+                : `${comp.etapas.ativo ?? 0} ativos · ${(comp.etapas.onboarding ?? 0) + (comp.etapas.implantacao ?? 0)} começando`
+            }
             dica="Clientes em onboarding, implantação, ativos, pausados ou em aviso prévio"
             href="/clientes/quadro"
           />
@@ -123,51 +215,62 @@ export async function PaginaPainel({ janela }: { janela?: string }) {
             detalhe={
               mrrAntes !== undefined
                 ? `${sinalReais(rr.mrr - mrrAntes)}${desdeBase}`
-                : `${plural(rr.clientes, "cliente pagando", "clientes pagando")}`
+                : plural(rr.clientes, "cliente pagando", "clientes pagando")
             }
             dica="MRR: soma das mensalidades de quem está pagando hoje"
           />
           <Indicador
-            rotulo={escolhida.valor === "mes" ? "Entraram no mês" : "Entraram"}
-            valor={String(novos)}
-            tom={novos ? "positivo" : undefined}
-            detalhe={noPeriodo}
-            dica="Clientes que fecharam contrato no período"
+            rotulo="Ticket médio"
+            valor={formatarReais(rr.ticket)}
+            detalhe="por cliente, por mês"
+            dica="Receita recorrente ÷ clientes pagando"
           />
           <Indicador
-            rotulo={escolhida.valor === "mes" ? "Saíram no mês" : "Saíram"}
-            valor={String(saidas)}
-            tom={saidas ? "negativo" : undefined}
+            rotulo={escolhida.valor === "mes" ? "Entraram · saíram no mês" : "Entraram · saíram"}
+            valor={`+${novos} / −${saidas}`}
+            tom={novos > saidas ? "positivo" : saidas > novos ? "negativo" : undefined}
             detalhe={
               escolhida.valor === "mes" && rr.churn
                 ? `churn de ${(rr.churn * 100).toLocaleString("pt-BR", { maximumFractionDigits: 1 })}%`
                 : noPeriodo
             }
-            dica="Clientes cancelados no período (churn: perdidos ÷ pagantes no começo do mês)"
+            dica="Clientes que fecharam e que cancelaram no período (churn: perdidos ÷ pagantes no começo do mês)"
             href="/clientes?status=cancelado"
           />
         </div>
 
-        <div className="grid grid-cols-[minmax(0,3fr)_minmax(0,2fr)] items-start gap-5 max-lg:grid-cols-1 max-md:gap-3">
-          <Bloco titulo="Precisa de atenção" subtitulo="O que passou do prazo ou parou demais">
-            <ListaAtencao itens={atencao} hoje={hoje} ano={ate.slice(0, 4)} />
+        {comHistorico ? (
+          <Bloco
+            titulo="Receita recorrente mês a mês"
+            destaque={{
+              valor: formatarReais(rr.mrr),
+              detalhe: `${rotuloMes(historico[0]?.mes ?? ate, true)} a ${rotuloMes(ate, true)}`,
+            }}
+          >
+            <GraficoMensal
+              titulo="Receita recorrente no fim de cada mês"
+              categorias={historico.map((m) => rotuloMes(m.mes, true))}
+              series={[
+                {
+                  nome: "Receita recorrente",
+                  cor: "var(--grafico-entrou)",
+                  tipo: "area",
+                  valores: historico.map((m) => m.mrr),
+                },
+              ]}
+              altura={220}
+            />
           </Bloco>
-          <div className="flex flex-col gap-5 max-md:gap-3">
-            <Bloco titulo="Próximos 7 dias" subtitulo="O que vence para receber, pagar e fazer">
-              <Agenda itens={agenda} hoje={hoje} />
-            </Bloco>
-            <Bloco titulo="De onde vêm os clientes" subtitulo={`Quem fechou ${noPeriodo}`}>
-              <BarrasHorizontais
-                titulo="Origem dos novos clientes"
-                vazio={`Nenhum cliente novo ${noPeriodo}.`}
-                itens={origens.map((o) => ({
-                  rotulo: ROTULO_ORIGEM[o.origem],
-                  valor: o.total,
-                  parte: totalOrigens ? o.total / totalOrigens : 0,
-                }))}
-              />
-            </Bloco>
-          </div>
+        ) : null}
+
+        {/* Grade alinhada: os blocos de cada linha têm a mesma altura (a tela termina reta). */}
+        <div className="grid grid-cols-3 gap-5 max-xl:grid-cols-2 max-md:grid-cols-1 max-md:gap-3">
+          {blocoAtencao}
+          {blocoAgenda}
+          {blocoEtapas}
+          {blocoPlanos}
+          {blocoSegmentos}
+          {blocoOrigem}
         </div>
       </div>
     </Pagina>
@@ -230,6 +333,8 @@ function Linha({
 
 /** Até quantos clientes com cobrança atrasada aparecem um a um (o resto vira uma linha só). */
 const MAX_COBRANCAS = 5;
+/** Linhas de "Precisa de atenção" à vista; as outras ficam em "Ver mais". */
+const MAX_LINHAS_ATENCAO = 6;
 
 function ListaAtencao({ itens, hoje, ano }: { itens: ItemAtencao[]; hoje: string; ano: string }) {
   if (!itens.length) {
@@ -248,23 +353,39 @@ function ListaAtencao({ itens, hoje, ano }: { itens: ItemAtencao[]; hoje: string
   const resto: ItemAtencao[] = cobrancas.slice(MAX_COBRANCAS);
   const visiveis = itens.filter((i) => !resto.includes(i));
   const linhaMais = cobrancas.length - resto.length; // posição da linha "Mais N clientes"
+  const linhas = [
+    ...visiveis.slice(0, linhaMais).map((i) => desenharAtencao(i, atraso)),
+    resto.length ? (
+      <Linha
+        key="mais-cobrancas"
+        href={`/financeiro/receber?mes=${ano}&situacao=atrasada`}
+        Icone={HandCoinsIcon}
+        cor="cancelado"
+        titulo={`Mais ${plural(resto.length, "cliente", "clientes")} com cobrança atrasada`}
+        detalhe="Ver todas em A receber"
+        valor={formatarReais(
+          resto.reduce((t, i) => t + (i.tipo === "cobranca" ? i.centavos : 0), 0),
+        )}
+      />
+    ) : null,
+    ...visiveis.slice(linhaMais).map((i) => desenharAtencao(i, atraso)),
+  ].filter(Boolean);
+  // Lista curta para o Painel não ficar desequilibrado; o resto abre em "Ver mais".
+  const primeiras = linhas.slice(0, MAX_LINHAS_ATENCAO);
+  const demais = linhas.slice(MAX_LINHAS_ATENCAO);
   return (
-    <ul className="flex flex-col divide-y divide-border">
-      {visiveis.slice(0, linhaMais).map((i) => desenharAtencao(i, atraso))}
-      {resto.length ? (
-        <Linha
-          href={`/financeiro/receber?mes=${ano}&situacao=atrasada`}
-          Icone={HandCoinsIcon}
-          cor="cancelado"
-          titulo={`Mais ${plural(resto.length, "cliente", "clientes")} com cobrança atrasada`}
-          detalhe="Ver todas em A receber"
-          valor={formatarReais(
-            resto.reduce((t, i) => t + (i.tipo === "cobranca" ? i.centavos : 0), 0),
-          )}
-        />
+    <div className="flex flex-col">
+      <ul className="flex flex-col divide-y divide-border">{primeiras}</ul>
+      {demais.length ? (
+        <details className="group border-t border-border">
+          <summary className="flex cursor-pointer list-none items-center justify-center gap-1 rounded-lg py-2.5 text-sm font-medium text-accent-foreground outline-none hover:underline focus-visible:ring-3 focus-visible:ring-ring/40 [&::-webkit-details-marker]:hidden">
+            <span className="group-open:hidden">Ver mais {demais.length}</span>
+            <span className="hidden group-open:inline">Ver menos</span>
+          </summary>
+          <ul className="flex flex-col divide-y divide-border">{demais}</ul>
+        </details>
       ) : null}
-      {visiveis.slice(linhaMais).map((i) => desenharAtencao(i, atraso))}
-    </ul>
+    </div>
   );
 }
 
@@ -342,25 +463,52 @@ function nomeDoDia(data: string, hoje: string) {
   return `${semana.charAt(0).toUpperCase()}${semana.slice(1)}, ${formatarData(data).slice(0, 5)}`;
 }
 
+/** Linhas da agenda à vista; o resto abre em "Ver mais". */
+const MAX_LINHAS_AGENDA = 7;
+
 function Agenda({ itens, hoje }: { itens: ItemAgenda[]; hoje: string }) {
   if (!itens.length) {
     return <p className="text-sm text-muted-foreground">Nada vence nos próximos 7 dias.</p>;
   }
-  const dias = [...new Set(itens.map((i) => i.data))];
+  const dias = [...new Set(itens.map((i) => i.data))].map((dia) => ({
+    dia,
+    linhas: agrupar(itens.filter((i) => i.data === dia)),
+  }));
+  // Dias inteiros à vista até ~7 linhas; os dias seguintes ficam em "Ver mais".
+  let contadas = 0;
+  const corte = dias.findIndex((d, n) => {
+    contadas += d.linhas.length;
+    return n > 0 && contadas > MAX_LINHAS_AGENDA;
+  });
+  const vistos = corte === -1 ? dias : dias.slice(0, corte);
+  const depois = corte === -1 ? [] : dias.slice(corte);
+  const desenhar = (lista: typeof dias) =>
+    lista.map(({ dia, linhas }) => (
+      <section key={dia} className="flex flex-col gap-1.5">
+        <h3 className="text-xs font-semibold tracking-wide text-texto-3 uppercase">
+          {nomeDoDia(dia, hoje)}
+        </h3>
+        <ul className="flex flex-col gap-1">
+          {linhas.map((i, n) => (
+            <ItemDaAgenda key={`${dia}-${n}`} i={i} />
+          ))}
+        </ul>
+      </section>
+    ));
   return (
     <div className="flex flex-col gap-4">
-      {dias.map((dia) => (
-        <section key={dia} className="flex flex-col gap-1.5">
-          <h3 className="text-xs font-semibold tracking-wide text-texto-3 uppercase">
-            {nomeDoDia(dia, hoje)}
-          </h3>
-          <ul className="flex flex-col gap-1">
-            {agrupar(itens.filter((i) => i.data === dia)).map((i, n) => (
-              <ItemDaAgenda key={`${dia}-${n}`} i={i} />
-            ))}
-          </ul>
-        </section>
-      ))}
+      {desenhar(vistos)}
+      {depois.length ? (
+        <details className="group flex flex-col gap-4">
+          <summary className="flex cursor-pointer list-none items-center justify-center rounded-lg py-1 text-sm font-medium text-accent-foreground outline-none hover:underline focus-visible:ring-3 focus-visible:ring-ring/40 [&::-webkit-details-marker]:hidden">
+            <span className="group-open:hidden">
+              Ver mais {depois.length === 1 ? "1 dia" : `${depois.length} dias`}
+            </span>
+            <span className="hidden group-open:inline">Ver menos</span>
+          </summary>
+          <div className="mt-4 flex flex-col gap-4">{desenhar(depois)}</div>
+        </details>
+      ) : null}
     </div>
   );
 }
