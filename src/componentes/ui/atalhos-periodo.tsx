@@ -27,7 +27,7 @@ export function AtalhosPeriodo({
             href={`${endereco}?janela=${o.valor}`}
             aria-current={ativo ? "page" : undefined}
             className={cn(
-              "rounded-lg px-3.5 py-1.5 text-sm font-medium whitespace-nowrap transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring/40 max-md:flex-1 max-md:px-2 max-md:text-center",
+              "rounded-lg px-3.5 py-1.5 text-sm font-medium whitespace-nowrap transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring/40 max-md:flex-1 max-md:px-1 max-md:text-center max-md:text-[0.8125rem]",
               ativo
                 ? "bg-card text-foreground shadow-cartao"
                 : "text-muted-foreground hover:text-foreground",

@@ -1,14 +1,14 @@
 # SF Gestão
 
 Sistema de gestão interno da **Assessoria Sales Fuel**: clientes, acompanhamento (onboarding e
-implantação) e financeiro. Roda só neste computador e só o dono usa.
+implantação) e financeiro. Fica no ar num servidor próprio, com login, e só o dono usa.
 
 ## Como usar
 
-- **Abrir:** dois cliques em `Abrir SF Gestão.cmd` → abre <http://localhost:3456> no navegador
-  (prepara tudo sozinho e faz a cópia de segurança do dia).
-- **Esqueceu a senha:** dois cliques em `Trocar senha do SF Gestão.cmd`; no próximo acesso o
-  sistema pede uma senha nova.
+- **Abrir:** pelo endereço do sistema, no computador ou no celular. O `Abrir SF Gestão.cmd` abre a
+  cópia antiga deste computador (parada em 15/12/2026): não lançar nada nela.
+- **Esqueceu a senha:** pedir ajuda ao Claude (o `Trocar senha do SF Gestão.cmd` só vale para a
+  cópia deste computador).
 
 ## Comandos (desenvolvimento)
 
@@ -19,7 +19,8 @@ implantação) e financeiro. Roda só neste computador e só o dono usa.
 | `npm run banco:gerar`  | Cria a migração do banco a partir de `src/banco/esquema.ts`        |
 | `npm run banco:migrar` | Aplica as migrações no banco de teste                              |
 | `npm run banco:zerar`  | Recria o banco de teste com dados fictícios (só aceita o de teste) |
-| `npm run banco:copia`  | Faz agora a cópia de segurança do banco real                       |
+| `npm run publicar`     | Envia a versão limpa ao GitHub (depois, Implantar no Easypanel)    |
+| `npm run banco:copia`  | Cópia de segurança do banco deste computador                       |
 
 ## Pastas
 

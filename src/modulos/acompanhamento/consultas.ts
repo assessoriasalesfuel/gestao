@@ -35,12 +35,12 @@ const resumo = (hoje: string) => sql`
     join clientes c on c.id = k.cliente_id and c.excluido_em is null
     left join itens_checklist i on i.checklist_id = k.id`;
 
-/** Clientes que estão hoje na fase (pelo status), com o checklist da fase. */
-export async function listarFase(usuario: UsuarioLogado, fase: FaseChecklist, hoje: string) {
+/** Clientes que estão hoje em onboarding ou implantação (pelo status), com o checklist da fase. */
+export async function listarEmAndamento(usuario: UsuarioLogado, hoje: string) {
   return comUsuario(usuario.id, async (tx) => {
     const { rows } = await tx.execute(sql`
       ${resumo(hoje)}
-     where k.fase = ${fase}::fase_checklist and c.status::text = ${fase}
+     where c.status::text = k.fase::text
      group by k.id, c.empresa
      order by count(*) filter (where i.feito_em is null and i.prazo < ${hoje}::date) desc,
               k.inicio, c.empresa`);
@@ -104,5 +104,30 @@ export async function listarModelo(usuario: UsuarioLogado, fase: FaseChecklist) 
       select id, titulo, prazo_dias as "prazoDias", ativo from itens_modelo
        where fase = ${fase}::fase_checklist order by ativo desc, ordem, criado_em`);
     return rows as ItemModelo[];
+  });
+}
+
+export type Tarefa = {
+  id: string;
+  titulo: string;
+  prazo: string;
+  observacao: string | null;
+  checklistId: string;
+  fase: FaseChecklist;
+  empresa: string;
+};
+
+/** Itens ainda não feitos dos clientes que estão na fase, do prazo mais antigo ao mais novo. */
+export async function listarTarefas(usuario: UsuarioLogado) {
+  return comUsuario(usuario.id, async (tx) => {
+    const { rows } = await tx.execute(sql`
+      select i.id, i.titulo, i.prazo::text as prazo, i.observacao, k.id as "checklistId",
+             k.fase::text as fase, c.empresa
+        from itens_checklist i
+        join checklists k on k.id = i.checklist_id
+        join clientes c on c.id = k.cliente_id and c.excluido_em is null and c.status::text = k.fase::text
+       where i.feito_em is null
+       order by i.prazo, c.empresa, i.ordem`);
+    return rows as Tarefa[];
   });
 }

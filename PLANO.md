@@ -16,12 +16,15 @@
 
 ## 2. Telas (menu)
 
-- **Painel:** carteira, novos e saídas, evolução, clientes por status e origem; filtro por janela
-  (mês, 3, 6, 12 meses ou tudo).
+- **Painel (abre sempre no mês atual):** saúde da carteira (clientes, receita recorrente,
+  entradas e saídas, comparadas ao mês anterior), **Precisa de atenção** (cobranças e contas
+  atrasadas, tarefas atrasadas, aviso prévio vencido, clientes parados), **Próximos 7 dias** e
+  origem dos clientes; filtro por janela (mês, 3, 6, 12 meses ou tudo).
 - **Clientes (só empresas que fecharam):** Lista e Jornada (Prestes a começar → Onboarding →
-  Implantação → Ativo → Pausado → Aviso prévio); Ex-clientes e Excluídos à parte; ficha com
+  Implantação → Ativo → Pausado → Aviso prévio; colunas com contagem e soma mensal); Ex-clientes e Excluídos à parte; ficha com
   contrato, vendas avulsas, histórico, contato e checklists; cadastro em janela.
-- **Acompanhamento:** Onboarding e Implantação (checklist por cliente, modelo editável).
+- **Acompanhamento:** Tarefas (tudo o que falta, de todos os clientes, por prazo; marca ali
+  mesmo), Clientes (cartões com progresso e próximo passo) e Modelos (itens de cada fase).
 - **Financeiro:**
   - Visão geral: entradas, saídas, lucro previsto, em atraso; gráfico dos últimos e próximos
     6 meses; métricas (MRR, ticket médio, churn, permanência, LTV, CAC); custos e limite do MEI.

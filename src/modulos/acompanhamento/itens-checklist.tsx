@@ -40,69 +40,86 @@ export function ItensChecklist({
       router.refresh();
     });
 
+  const grupos = [
+    { titulo: "A fazer", lista: itens.filter((i) => !i.feitoEm) },
+    { titulo: "Feitas", lista: itens.filter((i) => i.feitoEm) },
+  ].filter((g) => g.lista.length);
+
   return (
     <>
-      <ol className="flex flex-col rounded-2xl border border-border bg-card shadow-cartao">
-        {itens.map((item) => {
-          const atrasado = !item.feitoEm && item.prazo < hoje;
-          const id = `item-${item.id}`;
-          return (
-            <li
-              key={item.id}
-              className="grid grid-cols-[auto_1fr_auto_auto] items-center gap-4 border-b border-border px-5 py-2 last:border-b-0 max-md:grid-cols-[auto_1fr_auto] max-md:gap-x-3 max-md:gap-y-1 max-md:px-4 max-md:py-3"
-            >
-              <input
-                id={id}
-                type="checkbox"
-                checked={!!item.feitoEm}
-                disabled={!podeGravar || pendente}
-                onChange={(e) => marcar(item, e.target.checked)}
-                className="size-5 cursor-pointer accent-primary disabled:cursor-default"
-              />
-              <span className="min-w-0">
-                <label
-                  htmlFor={id}
-                  className={`cursor-pointer text-sm font-medium ${item.feitoEm ? "text-muted-foreground line-through" : ""}`}
-                >
-                  {item.titulo}
-                </label>
-                {item.observacao ? (
-                  <span className="block truncate text-sm text-muted-foreground">
-                    {item.observacao}
-                  </span>
-                ) : null}
+      <div className="flex flex-col gap-6 max-md:gap-4">
+        {grupos.map((g) => (
+          <section key={g.titulo} className="flex flex-col gap-2">
+            <h2 className="flex items-center gap-2 text-sm font-semibold text-texto-3">
+              {g.titulo}
+              <span className="rounded-full bg-muted px-2 py-0.5 text-xs text-muted-foreground tabular-nums">
+                {g.lista.length}
               </span>
-              <span className="text-sm text-muted-foreground tabular-nums max-md:col-start-2 max-md:row-start-2 max-md:text-xs">
-                {item.feitoEm ? (
-                  `Feito em ${formatarData(item.feitoEm)}`
-                ) : atrasado ? (
-                  <Etiqueta
-                    cor="cancelado"
-                    rotulo="Atrasado"
-                    complemento={formatarData(item.prazo).slice(0, 5)}
-                  />
-                ) : (
-                  `Até ${formatarData(item.prazo)}`
-                )}
-              </span>
-              {podeGravar ? (
-                <Dica texto="Editar item">
-                  <Button
-                    variant="ghost"
-                    size="icon-sm"
-                    aria-label={`Editar: ${item.titulo}`}
-                    onClick={() => setEditando(item)}
+            </h2>
+            <ol className="flex flex-col rounded-2xl border border-border bg-card shadow-cartao max-md:rounded-xl">
+              {g.lista.map((item) => {
+                const atrasado = !item.feitoEm && item.prazo < hoje;
+                const id = `item-${item.id}`;
+                return (
+                  <li
+                    key={item.id}
+                    className="grid grid-cols-[auto_1fr_auto_auto] items-center gap-4 border-b border-border px-5 py-3 last:border-b-0 max-md:grid-cols-[auto_1fr_auto] max-md:gap-x-3 max-md:gap-y-1 max-md:px-4 max-md:py-3"
                   >
-                    <PencilIcon aria-hidden />
-                  </Button>
-                </Dica>
-              ) : (
-                <span />
-              )}
-            </li>
-          );
-        })}
-      </ol>
+                    <input
+                      id={id}
+                      type="checkbox"
+                      checked={!!item.feitoEm}
+                      disabled={!podeGravar || pendente}
+                      onChange={(e) => marcar(item, e.target.checked)}
+                      className="size-5 cursor-pointer accent-primary disabled:cursor-default"
+                    />
+                    <span className="min-w-0">
+                      <label
+                        htmlFor={id}
+                        className={`cursor-pointer text-sm font-medium ${item.feitoEm ? "text-muted-foreground line-through" : ""}`}
+                      >
+                        {item.titulo}
+                      </label>
+                      {item.observacao ? (
+                        <span className="block truncate text-sm text-muted-foreground">
+                          {item.observacao}
+                        </span>
+                      ) : null}
+                    </span>
+                    <span className="text-sm text-muted-foreground tabular-nums max-md:col-start-2 max-md:row-start-2 max-md:text-xs">
+                      {item.feitoEm ? (
+                        `Feito em ${formatarData(item.feitoEm)}`
+                      ) : atrasado ? (
+                        <Etiqueta
+                          cor="cancelado"
+                          rotulo="Atrasado"
+                          complemento={formatarData(item.prazo).slice(0, 5)}
+                        />
+                      ) : (
+                        `Até ${formatarData(item.prazo)}`
+                      )}
+                    </span>
+                    {podeGravar ? (
+                      <Dica texto="Editar item">
+                        <Button
+                          variant="ghost"
+                          size="icon-sm"
+                          aria-label={`Editar: ${item.titulo}`}
+                          onClick={() => setEditando(item)}
+                        >
+                          <PencilIcon aria-hidden />
+                        </Button>
+                      </Dica>
+                    ) : (
+                      <span />
+                    )}
+                  </li>
+                );
+              })}
+            </ol>
+          </section>
+        ))}
+      </div>
       <Dialogo
         aberto={editando !== null}
         aoMudarAberto={(a) => !a && setEditando(null)}

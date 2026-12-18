@@ -57,8 +57,9 @@ export const MENU_PRINCIPAL: readonly GrupoMenu[] = [
         Icone: HeartHandshakeIcon,
         papeis: TODOS,
         abas: [
-          { titulo: "Onboarding", endereco: "/acompanhamento/onboarding" },
-          { titulo: "Implantação", endereco: "/acompanhamento/implantacao" },
+          { titulo: "Tarefas", endereco: "/acompanhamento/tarefas" },
+          { titulo: "Clientes", endereco: "/acompanhamento/clientes" },
+          { titulo: "Modelos", endereco: "/acompanhamento/modelos" },
         ],
       },
       {

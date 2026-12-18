@@ -18,8 +18,9 @@ const VALOR_CONTRATO = sql.raw(
 );
 
 /** 12 meses terminando no mês escolhido (dia 1 de cada). */
-const MESES = (inicio: string) => sql`
-  select generate_series(${inicio}::date - interval '11 months', ${inicio}::date, interval '1 month')::date as m`;
+/** Os `quantos` meses que terminam em `inicio` (o 1º dia do último mês). */
+const MESES = (inicio: string, quantos = 12) => sql`
+  select generate_series(${inicio}::date - ${`${quantos - 1} months`}::interval, ${inicio}::date, interval '1 month')::date as m`;
 
 // ---------------------------------------------------------------------------------------------
 // Entradas e saídas mês a mês: o que já foi pago e o que está previsto (Parte 23)
@@ -183,13 +184,22 @@ export async function resumoDoMes(
 // Receita recorrente (12 meses)
 // ---------------------------------------------------------------------------------------------
 
-export async function receitaRecorrente(usuario: UsuarioLogado, mes: string, hoje: string) {
+/**
+ * Receita recorrente dos 12 meses até `mes` (ou menos: `quantos`, ex.: 2 no Painel, que só compara
+ * com o mês anterior; os meses que faltam voltam zerados).
+ */
+export async function receitaRecorrente(
+  usuario: UsuarioLogado,
+  mes: string,
+  hoje: string,
+  quantos = 12,
+) {
   const inicio = `${mes}-01`;
   return comUsuario(usuario.id, async (tx) => {
     // Para cada mês: receita de cada cliente no fim do mês anterior (antes) e no fim do mês
     // (depois; no mês corrente, hoje). Pausar/voltar de pausa não conta como saída/entrada.
     const { rows } = await tx.execute(sql`
-      with meses as (${MESES(inicio)}),
+      with meses as (${MESES(inicio, quantos)}),
       datas as (
         select m, (m - 1) as d0,
           least((m + interval '1 month - 1 day')::date, ${hoje}::date) as d1 from meses

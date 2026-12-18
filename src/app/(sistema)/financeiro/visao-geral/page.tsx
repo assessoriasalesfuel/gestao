@@ -25,7 +25,7 @@ import { INICIO_DOS_DADOS, podeFinanceiro, somarMeses } from "@/modulos/financei
 /**
  * Financeiro → Visão geral (Partes 23 e 24): o mês escolhido em 4 números, o gráfico dos
  * últimos e próximos 6 meses (pago + previsto, já com os impostos estimados), a tabela do que
- * entra nos próximos 6 meses, as métricas da assessoria (MRR, ticket, churn, permanência, LTV,
+ * entra nos próximos 6 meses, as métricas da assessoria (ticket, churn, permanência, LTV,
  * CAC) e os custos com impostos, de um ano ou de um mês (Parte 29). Nada antes de
  * `INICIO_DOS_DADOS`.
  */
@@ -76,7 +76,8 @@ export default async function PaginaVisaoGeral({
   // Período (Parte 29): o ano inteiro (padrão) ou um mês. Nada antes do início dos dados.
   const atual = hoje.slice(0, 7);
   const p = await searchParams;
-  const per = lerPeriodo(lerParametro(p, "mes"), hoje, "ano");
+  // Sem escolha no endereço (ao entrar ou voltar), mostra sempre o mês atual.
+  const per = lerPeriodo(lerParametro(p, "mes"), hoje, "mes");
   const limites = limitesDeMes(hoje);
   const curto = nomeCurto(per);
 
@@ -358,18 +359,12 @@ export default async function PaginaVisaoGeral({
             subtitulo={`Churn e CAC: ${periodo}`}
             className="col-span-2 max-md:col-span-1"
           >
-            <div className="grid flex-1 grid-cols-3 grid-rows-2 gap-3 max-md:flex max-md:flex-col max-md:gap-0 max-md:divide-y max-md:divide-border">
-              <Metrica
-                rotulo="MRR"
-                valor={formatarReais(rr.mrr)}
-                detalhe={`${rr.clientes} cliente${rr.clientes === 1 ? "" : "s"} · +${novos} / −${perdidos} ${per.tipo === "ano" ? "no ano" : "no período"}`}
-                dica="Receita recorrente mensal: soma dos contratos de quem está pagando"
-              />
+            <div className="grid flex-1 grid-cols-5 gap-3 max-xl:grid-cols-3 max-md:flex max-md:flex-col max-md:gap-0 max-md:divide-y max-md:divide-border">
               <Metrica
                 rotulo="Ticket médio"
                 valor={formatarReais(rr.ticket)}
                 detalhe="por cliente, por mês"
-                dica="MRR ÷ clientes pagando"
+                dica="Receita recorrente (no Painel) ÷ clientes pagando"
               />
               <Metrica
                 rotulo="Churn mensal"

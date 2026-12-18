@@ -1,6 +1,6 @@
 import { redirect } from "next/navigation";
 
-/** Abre a primeira aba. */
+/** Abre a primeira aba (Tarefas). */
 export default function PaginaAcompanhamento() {
-  redirect("/acompanhamento/onboarding");
+  redirect("/acompanhamento/tarefas");
 }

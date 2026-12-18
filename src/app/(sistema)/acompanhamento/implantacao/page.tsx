@@ -1,5 +1,6 @@
-import { PaginaFase } from "@/modulos/acompanhamento/paginas";
+import { redirect } from "next/navigation";
 
+/** Endereço antigo (antes de 18/12/2026): a lista da fase agora fica na aba Clientes. */
 export default function Pagina() {
-  return <PaginaFase fase="implantacao" />;
+  redirect("/acompanhamento/clientes?fase=implantacao");
 }

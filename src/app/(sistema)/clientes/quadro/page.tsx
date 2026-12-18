@@ -1,7 +1,6 @@
 import { Pagina } from "@/componentes/layout/pagina";
 import { CampoBusca, FiltroLista } from "@/componentes/ui/filtros";
 import { exigirUsuario } from "@/lib/dono";
-import { formatarReais } from "@/lib/dinheiro";
 import { diasEntre, hojeIso, textoPrazo } from "@/lib/formatacao";
 import { enderecoCom, lerOpcao, lerParametro } from "@/lib/parametros-url";
 import { AlternarVisao } from "@/modulos/clientes/alternar-visao";
@@ -38,10 +37,8 @@ export default async function PaginaQuadro({ searchParams }: PageProps<"/cliente
       segmento: c.segmento,
       status: c.status,
       diasNoStatus: c.desde ? diasEntre(c.desde, hoje) : null,
-      plano:
-        c.plano && c.valorMensal !== null
-          ? `${c.plano} · ${formatarReais(Number(c.valorMensal))}/mês`
-          : undefined,
+      plano: c.plano ?? undefined,
+      valorMensal: c.valorMensal !== null ? Number(c.valorMensal) : undefined,
       checklist: c.checklistTotal
         ? { feitos: c.checklistFeitos, total: c.checklistTotal }
         : undefined,

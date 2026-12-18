@@ -86,8 +86,12 @@ que o dono esqueça:
 
 ## Padrões
 
-- **Tudo local, sempre:** o sistema roda só no computador do dono (sem publicação). Nada de
-  contas, serviços ou dados on-line. **Só o dono usa** (sem telas de equipe e permissões).
+- **No ar desde 15/12/2026:** o sistema em uso é o do servidor (endereço e detalhes em
+  `notas/servidor.md`); o banco real é o de lá. O banco real deste computador é uma cópia parada:
+  não lançar nada nele. Construção e testes seguem aqui (porta 3000, banco de teste).
+- **Atualizar o sistema real:** commit → `npm run publicar -- "o que mudou"` → o dono clica em
+  Implantar no Easypanel. Nunca `git push` da `main` (o GitHub é público; o histórico cita clientes).
+- **Só o dono usa** (sem telas de equipe e permissões). Outro serviço on-line só com o aprovo dele.
 - **Simples e sem invenção:** só o que for útil; menu com poucas opções (abas dentro de
   Acompanhamento e Financeiro, lista única em `src/lib/navegacao.ts`).
 - **Computador e celular** (celular desde 14/12/2026): mudanças de celular sempre com `max-md:`
