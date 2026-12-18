@@ -98,7 +98,7 @@ export async function PaginaPainel({ janela }: { janela?: string }) {
     agendaDosProximosDias(usuario, hoje, fimAgenda),
     // Origem de todos os que já fecharam (num mês sem cliente novo o quadro ficaria vazio).
     origemDosNovos(usuario, "2000-01", ate),
-    composicaoDaCarteira(usuario, hoje),
+    composicaoDaCarteira(usuario, hoje, `${somarMeses(hoje.slice(0, 7), 1)}-01`),
   ]);
 
   const atual = evolucao.at(-1) ?? { mes: ate, carteira: 0, novos: 0, saidas: 0 };
@@ -213,11 +213,15 @@ export async function PaginaPainel({ janela }: { janela?: string }) {
             rotulo="Receita recorrente"
             valor={formatarReais(rr.mrr)}
             detalhe={
-              mrrAntes !== undefined
-                ? `${sinalReais(rr.mrr - mrrAntes)}${desdeBase}`
-                : plural(rr.clientes, "cliente pagando", "clientes pagando")
+              // O que já está contratado para o mês que vem (contratos novos e reajustes), igual ao
+              // "Próximos 6 meses" do Financeiro.
+              comp.proximoMes !== rr.mrr
+                ? `${formatarReais(comp.proximoMes)} a partir de ${rotuloMes(somarMeses(hoje.slice(0, 7), 1))}`
+                : mrrAntes !== undefined
+                  ? `${sinalReais(rr.mrr - mrrAntes)}${desdeBase}`
+                  : plural(rr.clientes, "cliente pagando", "clientes pagando")
             }
-            dica="MRR: soma das mensalidades de quem está pagando hoje"
+            dica="MRR: mensalidades de quem está pagando hoje. Embaixo, o que já está contratado para o mês que vem (contratos que começam depois e reajustes)"
           />
           <Indicador
             rotulo="Ticket médio"

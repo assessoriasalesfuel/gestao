@@ -10,8 +10,16 @@ import type { OrigemCliente } from "@/modulos/clientes/opcoes";
 /** Status que contam como "carteira" (cliente com serviço em andamento). */
 const NA_CARTEIRA = sql.raw("('onboarding', 'implantacao', 'ativo', 'pausado', 'aviso_previo')");
 
-/** Fotografia de hoje: clientes por etapa, por segmento e receita recorrente por plano. */
-export async function composicaoDaCarteira(usuario: UsuarioLogado, hoje: string) {
+/**
+ * Fotografia de hoje: clientes por etapa, por segmento, receita recorrente por plano e a receita
+ * recorrente prevista no dia 1º de `proximoMes` ("AAAA-MM-01": contratos que começam depois de
+ * hoje e reajustes já entram), a mesma conta que o Financeiro usa para os próximos meses.
+ */
+export async function composicaoDaCarteira(
+  usuario: UsuarioLogado,
+  hoje: string,
+  proximoMes: string,
+) {
   return comUsuario(usuario.id, async (tx) => {
     const etapas = await tx.execute(sql`
       select status::text as status, count(*)::int as total from clientes
@@ -31,7 +39,15 @@ export async function composicaoDaCarteira(usuario: UsuarioLogado, hoje: string)
          and public.paga_em(c.id, ${hoje}::date)
          and (c.aviso_previo_fim is null or c.aviso_previo_fim >= ${hoje}::date)
        group by 1 order by 3 desc`);
+    const proximo = await tx.execute(sql`
+      select coalesce(sum(ct.valor_centavos + ct.usuarios_extras * ct.valor_usuario_extra_centavos), 0)::bigint as centavos
+        from contratos ct
+        join clientes c on c.id = ct.cliente_id and c.excluido_em is null
+       where ct.inicio <= ${proximoMes}::date and (ct.fim is null or ct.fim > ${proximoMes}::date)
+         and public.paga_em(c.id, ${proximoMes}::date)
+         and (c.aviso_previo_fim is null or c.aviso_previo_fim >= ${proximoMes}::date)`);
     return {
+      proximoMes: Number((proximo.rows[0] as { centavos: string } | undefined)?.centavos ?? 0),
       etapas: Object.fromEntries(
         (etapas.rows as { status: StatusCliente; total: number }[]).map((l) => [l.status, l.total]),
       ) as Partial<Record<StatusCliente, number>>,
