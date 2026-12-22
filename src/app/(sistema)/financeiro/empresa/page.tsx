@@ -12,7 +12,9 @@ import { formatarDocumento } from "@/lib/validacao-br";
 import { garantirCobrancas } from "@/modulos/financeiro/consultas";
 import { garantirDespesas } from "@/modulos/financeiro/consultas-despesas";
 import { fluxoPrevisto } from "@/modulos/financeiro/consultas-resumo";
+import { BotaoEncargos } from "@/modulos/financeiro/dialogo-encargos";
 import { BotaoImpostos } from "@/modulos/financeiro/dialogo-impostos";
+import { percentual } from "@/modulos/financeiro/encargos";
 import { dasDoAno, obterEmpresa, recebidoNoAno } from "@/modulos/financeiro/empresa";
 import { INICIO_DOS_DADOS, podeFinanceiro } from "@/modulos/financeiro/opcoes";
 import { BotaoAtualizarCnpj, FormularioCnpj } from "@/modulos/financeiro/pecas-empresa";
@@ -277,6 +279,14 @@ export default async function PaginaMinhaEmpresa() {
                   <dd className="-my-1.5 flex items-center gap-1 font-medium">
                     {mei ? "MEI" : "Simples Nacional"}
                     <BotaoImpostos config={config} />
+                  </dd>
+                </div>
+                <div className="flex items-baseline justify-between gap-3 border-b border-border py-2">
+                  <dt className="text-muted-foreground">Multa e juros por atraso</dt>
+                  <dd className="-my-1.5 flex items-center gap-1 font-medium tabular-nums">
+                    {percentual(empresa.encargos.multa)}% + {percentual(empresa.encargos.jurosMes)}%
+                    ao mês
+                    <BotaoEncargos cfg={empresa.encargos} />
                   </dd>
                 </div>
                 <div className="flex items-baseline justify-between gap-3 border-b border-border py-2">

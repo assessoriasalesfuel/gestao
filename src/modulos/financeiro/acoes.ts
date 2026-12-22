@@ -503,3 +503,32 @@ export async function reajustarContrato(
     return { erro: resultado.erro ?? "Confira os campos marcados.", ...resultado, valores };
   return { sucesso: "Reajuste salvo." };
 }
+
+/** Multa e juros por atraso (Minha empresa): percentuais de 0 a 20. */
+export async function salvarEncargos(
+  _: EstadoFormulario,
+  dados: FormData,
+): Promise<EstadoFormulario> {
+  const usuario = await exigirUsuario();
+  const valores = lerCampos(dados, ["multa", "juros"]);
+  if (!podeFinanceiro(usuario.papel)) return { erro: SEM_PERMISSAO, valores };
+  const ler = (texto: string | undefined) => {
+    const t = (texto ?? "").trim();
+    const n = Number(t.replace("%", "").replace(",", "."));
+    return t !== "" && Number.isFinite(n) && n >= 0 && n <= 20 ? Math.round(n * 100) / 100 : null;
+  };
+  const multa = ler(valores.multa);
+  const juros = ler(valores.juros);
+  const campos: Record<string, string> = {};
+  if (multa === null) campos.multa = "Use um número de 0 a 20 (ex.: 2).";
+  if (juros === null) campos.juros = "Use um número de 0 a 20 (ex.: 1).";
+  if (multa === null || juros === null) return { campos, valores };
+  const set = { multaAtraso: multa, jurosMes: juros };
+  await comUsuario(usuario.id, (tx) =>
+    tx
+      .insert(configuracao)
+      .values({ id: 1, ...set })
+      .onConflictDoUpdate({ target: configuracao.id, set: { ...set, atualizadoEm: new Date() } }),
+  );
+  return { sucesso: "Multa e juros salvos." };
+}

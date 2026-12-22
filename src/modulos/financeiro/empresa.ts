@@ -124,7 +124,22 @@ export async function obterEmpresa(usuario: UsuarioLogado) {
     dasCentavos: config?.dasMeiCentavos ?? 8605,
     limiteCentavos: config?.limiteMeiCentavos ?? 8100000,
     dasRecorrenteId: config?.dasRecorrenteId ?? null,
+    encargos: {
+      multa: config ? Number(config.multaAtraso) : 2,
+      jurosMes: config ? Number(config.jurosMes) : 1,
+    },
   };
+}
+
+/** Só os percentuais de multa e juros (sem consultar o CNPJ), para A receber. */
+export async function obterEncargos(usuario: UsuarioLogado) {
+  const [config] = await comUsuario(usuario.id, (tx) =>
+    tx
+      .select({ multa: configuracao.multaAtraso, juros: configuracao.jurosMes })
+      .from(configuracao)
+      .where(eq(configuracao.id, 1)),
+  );
+  return { multa: config ? Number(config.multa) : 2, jurosMes: config ? Number(config.juros) : 1 };
 }
 
 /** Contas do DAS do MEI no ano (A pagar), por mês de vencimento. */

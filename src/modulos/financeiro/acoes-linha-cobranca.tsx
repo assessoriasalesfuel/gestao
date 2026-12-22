@@ -20,6 +20,8 @@ import {
 import { Textarea } from "@/componentes/ui/textarea";
 import type { EstadoFormulario } from "@/lib/formulario";
 import { centavosParaCampo, formatarReais, lerReais } from "@/lib/dinheiro";
+
+import type { Encargos } from "./encargos";
 import { formatarData, hojeIso } from "@/lib/formatacao";
 
 import {
@@ -43,6 +45,8 @@ export type CobrancaDaLinha = {
   vencimento: string;
   valorCentavos: number;
   situacao: SituacaoCobranca;
+  /** Atrasada: multa e juros calculados para hoje (Minha empresa). */
+  encargos?: Encargos;
 };
 
 export type Acao = (estado: EstadoFormulario, dados: FormData) => Promise<EstadoFormulario>;
@@ -80,8 +84,10 @@ function FormReceber({ c, aoConcluir }: { c: CobrancaDaLinha; aoConcluir: () => 
   const { estado, enviar, pendente, e, v } = useFormulario(receberCobranca, aoConcluir);
   const [forma, setForma] = useState<string>(v?.forma ?? "pix");
   // Recebeu menos que o total? Aparece a data em que o cliente vai pagar o restante.
+  // Atrasada: o valor sugerido já vem com multa e juros (dá para mudar, ex.: perdoar os juros).
+  const sugerido = c.encargos?.totalCentavos ?? c.valorCentavos;
   const [recebido, setRecebido] = useState<number | null>(
-    lerReais(v?.valorPago ?? centavosParaCampo(c.valorCentavos)),
+    lerReais(v?.valorPago ?? centavosParaCampo(sugerido)),
   );
   const falta = recebido !== null && recebido > 0 ? c.valorCentavos - recebido : 0;
   return (
@@ -116,11 +122,20 @@ function FormReceber({ c, aoConcluir }: { c: CobrancaDaLinha; aoConcluir: () => 
         >
           <InputReais
             name="valorPago"
-            defaultValue={v?.valorPago ?? centavosParaCampo(c.valorCentavos)}
+            defaultValue={v?.valorPago ?? centavosParaCampo(sugerido)}
             {...ariaDoCampo("valorPago", e.valorPago)}
           />
         </Campo>
       </div>
+      {c.encargos ? (
+        <AvisoFormulario tipo="info">
+          {c.encargos.dias === 1 ? "1 dia" : `${c.encargos.dias} dias`} de atraso:{" "}
+          {formatarReais(c.valorCentavos)} + multa {formatarReais(c.encargos.multaCentavos)} + juros{" "}
+          {formatarReais(c.encargos.jurosCentavos)} ={" "}
+          <strong>{formatarReais(c.encargos.totalCentavos)}</strong>. Para perdoar, digite só{" "}
+          {formatarReais(c.valorCentavos)}.
+        </AvisoFormulario>
+      ) : null}
       {falta > 0 ? (
         <Campo
           id="restanteVence"

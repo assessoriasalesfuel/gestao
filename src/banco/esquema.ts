@@ -442,6 +442,11 @@ export const configuracao = pgTable(
     cnpjConsultadoEm: timestamp("cnpj_consultado_em", { withTimezone: true }),
     /** Despesa fixa "DAS do MEI" criada pelo sistema (A pagar). */
     dasRecorrenteId: uuid("das_recorrente_id"),
+    /** Cobrança atrasada (22/12/2026): multa única e juros ao mês, proporcionais aos dias. */
+    multaAtraso: numeric("multa_atraso", { precision: 5, scale: 2, mode: "number" })
+      .notNull()
+      .default(2),
+    jurosMes: numeric("juros_mes", { precision: 5, scale: 2, mode: "number" }).notNull().default(1),
     atualizadoEm: timestamp("atualizado_em", { withTimezone: true }).notNull().defaultNow(),
   },
   (t) => [
@@ -454,6 +459,10 @@ export const configuracao = pgTable(
     check(
       "configuracao_aliquota_valida",
       sql`${t.aliquotaImpostos} >= 0 and ${t.aliquotaImpostos} <= 50`,
+    ),
+    check(
+      "configuracao_encargos_validos",
+      sql`${t.multaAtraso} between 0 and 20 and ${t.jurosMes} between 0 and 20`,
     ),
     ...regrasFinanceiro("configuracao"),
   ],

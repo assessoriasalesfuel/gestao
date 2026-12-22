@@ -281,6 +281,13 @@
       "when": 1797281019517,
       "tag": "0039_excluir_item_modelo",
       "breakpoints": true
+    },
+    {
+      "idx": 40,
+      "version": "7",
+      "when": 1797950112335,
+      "tag": "0040_multa_juros_atraso",
+      "breakpoints": true
     }
   ]
 }

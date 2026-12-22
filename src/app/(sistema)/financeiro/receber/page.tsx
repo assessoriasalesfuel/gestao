@@ -1,4 +1,6 @@
 import { cn } from "cn";
+import { obterEncargos } from "@/modulos/financeiro/empresa";
+import { calcularEncargos } from "@/modulos/financeiro/encargos";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { HandCoinsIcon, SearchXIcon, XIcon } from "lucide-react";
@@ -43,7 +45,10 @@ export default async function PaginaAReceber({ searchParams }: PageProps<"/finan
   const usuario = await exigirUsuario();
   if (!podeFinanceiro(usuario.papel)) notFound();
   const hoje = hojeIso();
-  await garantirCobrancas(usuario, hoje);
+  const [, cfgEncargos] = await Promise.all([
+    garantirCobrancas(usuario, hoje),
+    obterEncargos(usuario),
+  ]);
 
   const p = await searchParams;
   // Período (Parte 29): um mês (padrão: o atual) ou o ano todo.
@@ -156,7 +161,13 @@ export default async function PaginaAReceber({ searchParams }: PageProps<"/finan
               {linhas.map((c) => {
                 const situacao = situacaoDaCobranca(c, hoje);
                 const info = INFO_SITUACAO[situacao];
-                // Pago em partes: a paga mostra quanto entrou; o restante fica na linha de baixo.
+                // Atrasada: multa e juros do contrato somados na hora (Minha empresa).
+                const encargos =
+                  situacao === "atrasada"
+                    ? calcularEncargos(c.valorCentavos, c.vencimento, hoje, cfgEncargos)
+                    : null;
+                // Pago em partes (dono, 22/12): o que foi pago fica verde ("Paga") e mostra quanto entrou; o
+                // restante é outra linha, com a sua própria situação.
                 const emParte = situacao === "paga" && c.temRestante;
                 const complemento =
                   situacao === "atrasada"
@@ -205,14 +216,21 @@ export default async function PaginaAReceber({ searchParams }: PageProps<"/finan
                         NO_CELULAR.valor,
                       )}
                     >
-                      {formatarReais(c.valorCentavos)}
+                      {encargos ? (
+                        <span className="flex flex-col items-end">
+                          <span className="text-negativo-texto">
+                            {formatarReais(encargos.totalCentavos)}
+                          </span>
+                          <span className="text-xs font-normal text-muted-foreground">
+                            {formatarReais(c.valorCentavos)} + multa e juros
+                          </span>
+                        </span>
+                      ) : (
+                        formatarReais(c.valorCentavos)
+                      )}
                     </TabelaCelula>
                     <TabelaCelula className={NO_CELULAR.etiquetaBaixo}>
-                      <Etiqueta
-                        cor={emParte ? "pausado" : info.cor}
-                        rotulo={emParte ? "Pago em parte" : info.rotulo}
-                        complemento={complemento}
-                      />
+                      <Etiqueta cor={info.cor} rotulo={info.rotulo} complemento={complemento} />
                     </TabelaCelula>
                     <TabelaCelula className={cn("text-right", NO_CELULAR.acoesBaixo)}>
                       <AcoesLinhaCobranca
@@ -223,6 +241,7 @@ export default async function PaginaAReceber({ searchParams }: PageProps<"/finan
                           vencimento: c.vencimento,
                           valorCentavos: c.valorCentavos,
                           situacao,
+                          encargos: encargos ?? undefined,
                         }}
                       />
                     </TabelaCelula>
