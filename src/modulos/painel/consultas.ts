@@ -15,6 +15,31 @@ const NA_CARTEIRA = sql.raw("('onboarding', 'implantacao', 'ativo', 'pausado', '
  * recorrente prevista no dia 1º de `proximoMes` ("AAAA-MM-01": contratos que começam depois de
  * hoje e reajustes já entram), a mesma conta que o Financeiro usa para os próximos meses.
  */
+/**
+ * Mensalidades (cobranças de contrato) por mês, de `de` até `ate` ("AAAA-MM"): total e quantos
+ * clientes. É a "receita recorrente" do Painel, a mesma conta do Financeiro.
+ */
+export async function mensalidadesPorMes(usuario: UsuarioLogado, de: string, ate: string) {
+  return comUsuario(usuario.id, async (tx) => {
+    const { rows } = await tx.execute(sql`
+      select to_char(b.vencimento, 'YYYY-MM') as mes,
+             sum(b.valor_centavos)::bigint as centavos,
+             count(distinct b.cliente_id)::int as clientes
+        from cobrancas b join clientes c on c.id = b.cliente_id and c.excluido_em is null
+       where b.origem = 'contrato' and b.cancelada_em is null
+         and b.vencimento >= ${`${de}-01`}::date
+         and b.vencimento < ${`${ate}-01`}::date + interval '1 month'
+       group by 1`);
+    const porMes = new Map(
+      (rows as { mes: string; centavos: string; clientes: number }[]).map((l) => [
+        l.mes,
+        { centavos: Number(l.centavos), clientes: l.clientes },
+      ]),
+    );
+    return (mes: string) => porMes.get(mes) ?? { centavos: 0, clientes: 0 };
+  });
+}
+
 export async function composicaoDaCarteira(
   usuario: UsuarioLogado,
   hoje: string,
@@ -29,15 +54,18 @@ export async function composicaoDaCarteira(
       select coalesce(segmento, 'Sem segmento') as segmento, count(*)::int as total from clientes
        where excluido_em is null and status in ${NA_CARTEIRA}
        group by 1 order by 2 desc, 1`);
+    // Mensalidades do mês = cobranças geradas pelos contratos com vencimento no mês (a mesma conta
+    // do Financeiro). O "Restante de…" de um pagamento em partes não entra: a original já conta.
     const planos = await tx.execute(sql`
-      select coalesce(s.nome, 'Sem plano') as plano, count(*)::int as clientes,
-             sum(ct.valor_centavos + ct.usuarios_extras * ct.valor_usuario_extra_centavos)::bigint as centavos
-        from contratos ct
-        join clientes c on c.id = ct.cliente_id and c.excluido_em is null
+      select coalesce(s.nome, 'Sem plano') as plano, count(distinct b.cliente_id)::int as clientes,
+             sum(b.valor_centavos)::bigint as centavos
+        from cobrancas b
+        join clientes c on c.id = b.cliente_id and c.excluido_em is null
+        left join contratos ct on ct.id = b.contrato_id
         left join servicos s on s.id = ct.plano_id
-       where ct.inicio <= ${hoje}::date and (ct.fim is null or ct.fim > ${hoje}::date)
-         and public.paga_em(c.id, ${hoje}::date)
-         and (c.aviso_previo_fim is null or c.aviso_previo_fim >= ${hoje}::date)
+       where b.origem = 'contrato' and b.cancelada_em is null
+         and b.vencimento >= date_trunc('month', ${hoje}::date)
+         and b.vencimento < date_trunc('month', ${hoje}::date) + interval '1 month'
        group by 1 order by 3 desc`);
     const proximo = await tx.execute(sql`
       select coalesce(sum(ct.valor_centavos + ct.usuarios_extras * ct.valor_usuario_extra_centavos), 0)::bigint as centavos

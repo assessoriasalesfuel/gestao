@@ -31,6 +31,7 @@ import {
   agendaDosProximosDias,
   composicaoDaCarteira,
   evolucaoCarteira,
+  mensalidadesPorMes,
   origemDosNovos,
   precisaDeAtencao,
   type ItemAgenda,
@@ -85,20 +86,17 @@ export async function PaginaPainel({ janela }: { janela?: string }) {
   const mesesDeDados = Math.min(12, mesesEntre(INICIO_DOS_DADOS, ate) + 1);
   const comHistorico = mesesDeDados >= 3;
 
-  const [evolucao, rr, atencao, agenda, origens, comp] = await Promise.all([
+  const [evolucao, rr, atencao, agenda, origens, comp, doMes] = await Promise.all([
     evolucaoCarteira(usuario, base, ate, hoje),
-    // Só os meses necessários (comparar com o mês anterior ou desenhar o gráfico).
-    receitaRecorrente(
-      usuario,
-      ate,
-      hoje,
-      comHistorico ? 12 : Math.min(12, (escolhida.meses || 12) + 1),
-    ),
+    // Só para o churn do mês (clientes perdidos ÷ pagantes no começo do mês).
+    receitaRecorrente(usuario, ate, hoje, 1),
     precisaDeAtencao(usuario, hoje),
     agendaDosProximosDias(usuario, hoje, fimAgenda),
     // Origem de todos os que já fecharam (num mês sem cliente novo o quadro ficaria vazio).
     origemDosNovos(usuario, "2000-01", ate),
     composicaoDaCarteira(usuario, hoje, `${somarMeses(hoje.slice(0, 7), 1)}-01`),
+    // Receita recorrente do Painel = mensalidades do mês (a mesma conta do Financeiro).
+    mensalidadesPorMes(usuario, comHistorico ? somarMeses(ate, -11) : base, ate),
   ]);
 
   const atual = evolucao.at(-1) ?? { mes: ate, carteira: 0, novos: 0, saidas: 0 };
@@ -106,7 +104,9 @@ export async function PaginaPainel({ janela }: { janela?: string }) {
   const doPeriodo = evolucao.filter((m) => m.mes >= de);
   const novos = doPeriodo.reduce((a, m) => a + m.novos, 0);
   const saidas = doPeriodo.reduce((a, m) => a + m.saidas, 0);
-  const mrrAntes = antes ? rr.meses.find((m) => m.mes === base)?.mrr : undefined;
+  const mensal = doMes(ate);
+  const mrrAntes = antes ? doMes(base).centavos || undefined : undefined;
+  const ticket = mensal.clientes ? mensal.centavos / mensal.clientes : 0;
 
   const noPeriodo =
     escolhida.valor === "mes"
@@ -121,7 +121,9 @@ export async function PaginaPainel({ janela }: { janela?: string }) {
 
   const totalPlanos = comp.planos.reduce((a, p) => a + p.centavos, 0);
   const totalSegmentos = comp.segmentos.reduce((a, l) => a + l.total, 0);
-  const historico = rr.meses.filter((m) => m.mes >= INICIO_DOS_DADOS);
+  const historico = Array.from({ length: mesesDeDados }, (_, k) =>
+    somarMeses(ate, k - mesesDeDados + 1),
+  ).map((mes) => ({ mes, mrr: doMes(mes).centavos }));
 
   const blocoAtencao = (
     <Bloco titulo="Precisa de atenção" subtitulo="O que passou do prazo ou parou demais">
@@ -136,7 +138,7 @@ export async function PaginaPainel({ janela }: { janela?: string }) {
   const blocoPlanos = (
     <Bloco
       titulo="Receita por plano"
-      destaque={{ valor: formatarReais(totalPlanos), detalhe: "por mês, hoje" }}
+      destaque={{ valor: formatarReais(totalPlanos), detalhe: `em ${rotuloMes(ate)}` }}
     >
       <BarrasHorizontais
         titulo="Receita recorrente por plano"
@@ -210,24 +212,24 @@ export async function PaginaPainel({ janela }: { janela?: string }) {
             href="/clientes/quadro"
           />
           <Indicador
-            rotulo="Receita recorrente"
-            valor={formatarReais(rr.mrr)}
+            rotulo={`Receita recorrente de ${rotuloMes(ate)}`}
+            valor={formatarReais(mensal.centavos)}
             detalhe={
               // O que já está contratado para o mês que vem (contratos novos e reajustes), igual ao
               // "Próximos 6 meses" do Financeiro.
-              comp.proximoMes !== rr.mrr
+              comp.proximoMes !== mensal.centavos
                 ? `${formatarReais(comp.proximoMes)} a partir de ${rotuloMes(somarMeses(hoje.slice(0, 7), 1))}`
                 : mrrAntes !== undefined
-                  ? `${sinalReais(rr.mrr - mrrAntes)}${desdeBase}`
-                  : plural(rr.clientes, "cliente pagando", "clientes pagando")
+                  ? `${sinalReais(mensal.centavos - mrrAntes)}${desdeBase}`
+                  : plural(mensal.clientes, "mensalidade", "mensalidades")
             }
-            dica="MRR: mensalidades de quem está pagando hoje. Embaixo, o que já está contratado para o mês que vem (contratos que começam depois e reajustes)"
+            dica="Mensalidades dos contratos com vencimento no mês (a mesma conta do Financeiro). Embaixo, o que já está contratado para o mês que vem (contratos novos e reajustes)"
           />
           <Indicador
             rotulo="Ticket médio"
-            valor={formatarReais(rr.ticket)}
+            valor={formatarReais(ticket)}
             detalhe="por cliente, por mês"
-            dica="Receita recorrente ÷ clientes pagando"
+            dica="Mensalidades do mês ÷ clientes com mensalidade no mês"
           />
           <Indicador
             rotulo={escolhida.valor === "mes" ? "Entraram · saíram no mês" : "Entraram · saíram"}
@@ -247,12 +249,12 @@ export async function PaginaPainel({ janela }: { janela?: string }) {
           <Bloco
             titulo="Receita recorrente mês a mês"
             destaque={{
-              valor: formatarReais(rr.mrr),
+              valor: formatarReais(mensal.centavos),
               detalhe: `${rotuloMes(historico[0]?.mes ?? ate, true)} a ${rotuloMes(ate, true)}`,
             }}
           >
             <GraficoMensal
-              titulo="Receita recorrente no fim de cada mês"
+              titulo="Mensalidades de cada mês"
               categorias={historico.map((m) => rotuloMes(m.mes, true))}
               series={[
                 {
