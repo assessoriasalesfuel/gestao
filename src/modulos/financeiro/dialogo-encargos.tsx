@@ -75,7 +75,7 @@ export function BotaoEncargos({ cfg }: { cfg: ConfigEncargos }) {
         aberto={aberto}
         aoMudarAberto={setAberto}
         titulo="Multa e juros por atraso"
-        descricao="Somados às cobranças atrasadas em A receber, pelo que diz o contrato."
+        descricao="Somados às cobranças atrasadas em A receber (as que vencem a partir de janeiro de 2027)."
       >
         <FormularioEncargos cfg={cfg} aoConcluir={() => setAberto(false)} />
       </Dialogo>

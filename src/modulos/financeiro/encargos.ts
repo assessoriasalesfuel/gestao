@@ -16,6 +16,9 @@ export type Encargos = {
 
 const DIA_MS = 86_400_000;
 
+/** Multa e juros só valem para cobranças que vencem a partir desta data (dono, 22/12/2026). */
+export const ENCARGOS_DESDE = "2027-01-01";
+
 /** Encargos de uma cobrança em aberto vencida em `vencimento`, calculados para `hoje`. */
 export function calcularEncargos(
   valorCentavos: number,
@@ -24,7 +27,7 @@ export function calcularEncargos(
   cfg: ConfigEncargos,
 ): Encargos | null {
   const dias = Math.round((Date.parse(hoje) - Date.parse(vencimento)) / DIA_MS);
-  if (dias <= 0 || valorCentavos <= 0) return null;
+  if (dias <= 0 || valorCentavos <= 0 || vencimento < ENCARGOS_DESDE) return null;
   const multaCentavos = Math.round((valorCentavos * cfg.multa) / 100);
   const jurosCentavos = Math.round((valorCentavos * cfg.jurosMes * dias) / 100 / 30);
   if (!multaCentavos && !jurosCentavos) return null;
