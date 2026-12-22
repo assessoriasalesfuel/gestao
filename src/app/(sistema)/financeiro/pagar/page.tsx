@@ -1,4 +1,7 @@
 import { cn } from "cn";
+import { obterEncargos } from "@/modulos/financeiro/empresa";
+import { calcularEncargosDas } from "@/modulos/financeiro/encargos";
+import { selicMensal } from "@/modulos/financeiro/selic";
 import { notFound } from "next/navigation";
 import { ReceiptIcon, SearchXIcon } from "lucide-react";
 
@@ -43,7 +46,10 @@ export default async function PaginaAPagar({ searchParams }: PageProps<"/finance
   const usuario = await exigirUsuario();
   if (!podeFinanceiro(usuario.papel)) notFound();
   const hoje = hojeIso();
-  await garantirDespesas(usuario, hoje);
+  const [, encargosCfg] = await Promise.all([
+    garantirDespesas(usuario, hoje),
+    obterEncargos(usuario),
+  ]);
 
   const p = await searchParams;
   // Período (Parte 29): um mês (padrão: o atual) ou o ano todo.
@@ -64,6 +70,17 @@ export default async function PaginaAPagar({ searchParams }: PageProps<"/finance
     listarDespesas(usuario, filtros),
     totaisDespesasDoMes(usuario, mes, hoje),
   ]);
+  // DAS do MEI atrasado: multa e juros da Receita (a Selic só é buscada se houver algum).
+  const ehDasAtrasado = (d: (typeof linhas)[number]) =>
+    Boolean(encargosCfg.dasRecorrenteId) &&
+    d.recorrenteId === encargosCfg.dasRecorrenteId &&
+    situacaoDaCobranca(d, hoje) === "atrasada";
+  const dasAtrasados = linhas.filter(ehDasAtrasado);
+  const selic = dasAtrasados.length
+    ? await selicMensal(
+        dasAtrasados.reduce((m, d) => (d.vencimento < m ? d.vencimento : m), hoje).slice(0, 7),
+      )
+    : null;
   const ativas = categorias.filter((c) => c.ativa).map(({ id, nome }) => ({ id, nome }));
   const filtrando = filtros.situacao || filtros.busca || filtros.categoriaId;
 
@@ -142,6 +159,9 @@ export default async function PaginaAPagar({ searchParams }: PageProps<"/finance
                     : situacao === "paga" && d.pagoEm
                       ? `${formatarData(d.pagoEm).slice(0, 5)}${d.formaPagamento ? ` · ${ROTULO_FORMA[d.formaPagamento]}` : ""}`
                       : undefined;
+                const encargos = ehDasAtrasado(d)
+                  ? calcularEncargosDas(d.valorCentavos, d.vencimento, hoje, selic)
+                  : null;
                 return (
                   <TabelaLinha key={d.id}>
                     <TabelaCelula
@@ -176,7 +196,18 @@ export default async function PaginaAPagar({ searchParams }: PageProps<"/finance
                         NO_CELULAR.valor,
                       )}
                     >
-                      {formatarReais(d.valorCentavos)}
+                      {encargos ? (
+                        <span className="flex flex-col items-end">
+                          <span className="text-negativo-texto">
+                            {formatarReais(encargos.totalCentavos)}
+                          </span>
+                          <span className="text-xs font-normal text-muted-foreground">
+                            {formatarReais(d.valorCentavos)} + multa e juros
+                          </span>
+                        </span>
+                      ) : (
+                        formatarReais(d.valorCentavos)
+                      )}
                     </TabelaCelula>
                     <TabelaCelula className={NO_CELULAR.etiquetaBaixo}>
                       <Etiqueta cor={info.cor} rotulo={info.rotulo} complemento={complemento} />
@@ -195,6 +226,7 @@ export default async function PaginaAPagar({ searchParams }: PageProps<"/finance
                           valorCentavos: d.valorCentavos,
                           fixa: Boolean(d.recorrenteId),
                           situacao,
+                          encargos: encargos ?? undefined,
                         }}
                       />
                     </TabelaCelula>

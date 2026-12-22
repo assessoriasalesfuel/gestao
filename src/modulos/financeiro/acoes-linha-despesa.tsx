@@ -35,6 +35,7 @@ import {
   type FormaRecebimento,
   type SituacaoCobranca,
 } from "./opcoes";
+import type { EncargosDas } from "./encargos";
 
 export type Categoria = { id: string; nome: string };
 
@@ -49,6 +50,8 @@ export type DespesaDaLinha = {
   valorCentavos: number;
   fixa: boolean;
   situacao: SituacaoCobranca;
+  /** DAS do MEI atrasado: multa e juros da Receita, calculados para hoje. */
+  encargos?: EncargosDas;
 };
 
 /** Lista de categorias para escolher (a atual entra mesmo se estiver desativada). */
@@ -209,6 +212,17 @@ function FormPagar({ d, aoConcluir }: Props) {
     <form key={JSON.stringify(estado)} action={enviar} noValidate className="flex flex-col gap-4">
       <input type="hidden" name="despesaId" value={d.id} />
       {estado.erro ? <AvisoFormulario tipo="erro">{estado.erro}</AvisoFormulario> : null}
+      {d.encargos ? (
+        <AvisoFormulario tipo="info">
+          DAS com {d.encargos.dias === 1 ? "1 dia" : `${d.encargos.dias} dias`} de atraso:{" "}
+          {formatarReais(d.valorCentavos)} + multa {formatarReais(d.encargos.multaCentavos)} + juros{" "}
+          {formatarReais(d.encargos.jurosCentavos)} ={" "}
+          <strong>{formatarReais(d.encargos.totalCentavos)}</strong> (pagando hoje).
+          {d.encargos.selicEstimada
+            ? " A Selic de algum mês não saiu ainda: os juros são estimados."
+            : " Confira com o valor do PGMEI."}
+        </AvisoFormulario>
+      ) : null}
       <div className="grid grid-cols-2 gap-4">
         <Campo id="pagoEm" rotulo="Data do pagamento" erro={e.pagoEm} obrigatorio>
           <Input
@@ -222,7 +236,9 @@ function FormPagar({ d, aoConcluir }: Props) {
         <Campo id="valorPago" rotulo="Valor pago" erro={e.valorPago} obrigatorio>
           <InputReais
             name="valorPago"
-            defaultValue={v?.valorPago ?? centavosParaCampo(d.valorCentavos)}
+            defaultValue={
+              v?.valorPago ?? centavosParaCampo(d.encargos?.totalCentavos ?? d.valorCentavos)
+            }
             {...ariaDoCampo("valorPago", e.valorPago)}
           />
         </Campo>

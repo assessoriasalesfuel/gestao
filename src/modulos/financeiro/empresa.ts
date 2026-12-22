@@ -131,15 +131,24 @@ export async function obterEmpresa(usuario: UsuarioLogado) {
   };
 }
 
-/** Só os percentuais de multa e juros (sem consultar o CNPJ), para A receber. */
+/** Percentuais de multa e juros e a despesa do DAS (sem consultar o CNPJ), para A receber e A pagar. */
 export async function obterEncargos(usuario: UsuarioLogado) {
   const [config] = await comUsuario(usuario.id, (tx) =>
     tx
-      .select({ multa: configuracao.multaAtraso, juros: configuracao.jurosMes })
+      .select({
+        multa: configuracao.multaAtraso,
+        juros: configuracao.jurosMes,
+        das: configuracao.dasRecorrenteId,
+      })
       .from(configuracao)
       .where(eq(configuracao.id, 1)),
   );
-  return { multa: config ? Number(config.multa) : 2, jurosMes: config ? Number(config.juros) : 1 };
+  return {
+    multa: config ? Number(config.multa) : 2,
+    jurosMes: config ? Number(config.juros) : 1,
+    /** Despesa fixa "DAS do MEI" (para os encargos da Receita em A pagar). */
+    dasRecorrenteId: config?.das ?? null,
+  };
 }
 
 /** Contas do DAS do MEI no ano (A pagar), por mês de vencimento. */
