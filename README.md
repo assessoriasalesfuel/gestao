@@ -5,7 +5,8 @@ implantação) e financeiro. Fica no ar num servidor próprio, com login, e só 
 
 ## Como usar
 
-- **Abrir:** pelo endereço do sistema, no computador ou no celular. O `Abrir SF Gestão.cmd` abre a
+- **Abrir:** pelo endereço do sistema, no computador ou no celular. O `Abrir SF Gestão.cmd` agora abre o
+  sistema no ar (a cópia antiga deste computador só com `npm run usar`). Antes de 22/12, abria a
   cópia antiga deste computador (parada em 15/12/2026): não lançar nada nela.
 - **Esqueceu a senha:** pedir ajuda ao Claude (o `Trocar senha do SF Gestão.cmd` só vale para a
   cópia deste computador).

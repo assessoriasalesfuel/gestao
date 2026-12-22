@@ -1,9 +1,4 @@
 @echo off
-title SF Gestao
-cd /d "%~dp0"
-echo.
-echo   SF Gestao - abrindo no modo rapido...
-echo   Nao feche esta janela enquanto estiver usando o sistema.
-echo.
-node scripts\usar.mts
-pause
+rem Desde 15/12/2026 o sistema em uso fica no servidor. A copia antiga deste computador
+rem (porta 3456) continua em scripts\usar.mts, so para consulta.
+start "" "https://gestao.assessoriasalesfuel.com.br"
