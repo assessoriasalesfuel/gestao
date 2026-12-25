@@ -15,10 +15,10 @@ import {
 } from "@/componentes/ui/tabela";
 import { exigirUsuario } from "@/lib/dono";
 import { itemDoMenu } from "@/lib/navegacao";
-import { AcoesCategoria } from "@/modulos/financeiro/acoes-fixas";
-import { listarCategorias } from "@/modulos/financeiro/consultas-despesas";
+import { AcoesCategoria } from "@/modulos/financeiro/pagar/acoes-fixas";
+import { listarCategorias } from "@/modulos/financeiro/pagar/consultas-despesas";
 import { podeFinanceiro } from "@/modulos/financeiro/opcoes";
-import { VisaoPagar } from "@/modulos/financeiro/visao-pagar";
+import { VisaoPagar } from "@/modulos/financeiro/pagar/visao-pagar";
 
 export default async function PaginaCategorias() {
   const usuario = await exigirUsuario();

@@ -1,8 +1,8 @@
 # SF Gestão — visão do sistema
 
 > Sistema de gestão interno da Assessoria Sales Fuel (MEI). Um lugar só para clientes,
-> acompanhamento e dinheiro. Roda só no computador do dono, só o dono usa.
-> Atualizado em 05/12/2026. Situação do dia a dia: [ESTADO.md](ESTADO.md).
+> acompanhamento e dinheiro. Fica no ar num servidor próprio, com login; só o dono usa.
+> Atualizado em 25/12/2026.
 
 ## 1. O que o sistema resolve
 
@@ -55,8 +55,8 @@
 ## 5. Tecnologia e segurança
 
 Next.js 16, React 19, TypeScript, Tailwind 4, shadcn/ui, PostgreSQL 18 + Drizzle. Login próprio
-(scrypt, sessão no banco), RLS no banco, CSP com nonce, servidor e banco presos ao próprio
-computador. Detalhes: [notas/seguranca.md](notas/seguranca.md).
+(scrypt, sessão no banco), RLS no banco, CSP com nonce. No ar em HTTPS num servidor próprio, com o
+banco fechado para a internet.
 
 ## 6. Ideias para depois (só se o dono pedir)
 

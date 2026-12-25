@@ -21,7 +21,7 @@ import { Textarea } from "@/componentes/ui/textarea";
 import { centavosParaCampo, formatarReais } from "@/lib/dinheiro";
 import { formatarData, hojeIso } from "@/lib/formatacao";
 
-import { Botoes, classeItem, useFormulario } from "./acoes-linha-cobranca";
+import { Botoes, classeItem, useFormulario } from "@/componentes/ui/formulario-janela";
 import {
   cancelarDespesa,
   criarDespesa,
@@ -34,8 +34,8 @@ import {
   ROTULO_FORMA,
   type FormaRecebimento,
   type SituacaoCobranca,
-} from "./opcoes";
-import type { EncargosDas } from "./encargos";
+} from "../opcoes";
+import type { EncargosDas } from "../encargos";
 
 export type Categoria = { id: string; nome: string };
 

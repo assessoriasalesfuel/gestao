@@ -18,7 +18,7 @@ import {
 } from "@/componentes/ui/select";
 import { centavosParaCampo } from "@/lib/dinheiro";
 
-import { salvarImpostos } from "./acoes";
+import { salvarImpostos } from "../acoes";
 
 export type ConfigImpostos = {
   regime: "mei" | "simples";

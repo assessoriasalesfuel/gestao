@@ -12,14 +12,14 @@ import { itemDoMenu } from "@/lib/navegacao";
 import { lerParametro } from "@/lib/parametros-url";
 import { anosDisponiveis, limitesDeMes, lerPeriodo, nomeCurto } from "@/lib/periodo";
 import { garantirCobrancas } from "@/modulos/financeiro/consultas";
-import { garantirDespesas } from "@/modulos/financeiro/consultas-despesas";
+import { garantirDespesas } from "@/modulos/financeiro/pagar/consultas-despesas";
 import {
   CATEGORIA_AQUISICAO,
   fluxoPrevisto,
   receitaRecorrente,
   resumoDoMes,
 } from "@/modulos/financeiro/consultas-resumo";
-import { BotaoImpostos } from "@/modulos/financeiro/dialogo-impostos";
+import { BotaoImpostos } from "@/modulos/financeiro/empresa/dialogo-impostos";
 import { INICIO_DOS_DADOS, podeFinanceiro, somarMeses } from "@/modulos/financeiro/opcoes";
 
 /**

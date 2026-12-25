@@ -5,8 +5,8 @@ import { categoriasDespesa, despesas, despesasRecorrentes } from "@/banco/esquem
 import type { UsuarioLogado } from "@/lib/dono";
 import { textoDeBusca } from "@/lib/validacao-br";
 
-import { noPeriodo } from "./consultas";
-import type { SituacaoCobranca } from "./opcoes";
+import { noPeriodo } from "../consultas";
+import type { SituacaoCobranca } from "../opcoes";
 
 /** Consultas de Financeiro → A pagar (Parte 8). Só o administrador vê (RLS). */
 

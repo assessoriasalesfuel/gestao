@@ -7,11 +7,11 @@ do Brasil, em linguagem simples.
 
 ## Início de toda conversa (economia)
 
-1. Leia **`ESTADO.md`** (onde estamos) e, se houver, o plano da parte atual em `planos/`. Não explore o projeto
-   nem leia o `PLANO.md` inteiro: o mapa abaixo diz onde fica cada coisa.
-2. Antes de pesquisar algo (ex.: docs do Next.js), veja se já há uma nota em `notas/`.
-3. Descobriu algo com esforço? Registre em uma linha em `notas/` ou no `ESTADO.md`.
-4. Módulo novo: siga `notas/receita-modulo.md` e reaproveite as peças genéricas.
+1. Leia **`docs/ESTADO.md`** (onde estamos) e, se houver, o plano da parte atual em `docs/planos/`. Não explore o projeto
+   nem leia o `docs/PLANO.md` inteiro: o mapa abaixo diz onde fica cada coisa.
+2. Antes de pesquisar algo (ex.: docs do Next.js), veja se já há uma nota em `docs/notas/`.
+3. Descobriu algo com esforço? Registre em uma linha em `docs/notas/` ou no `docs/ESTADO.md`.
+4. Módulo novo: siga `docs/notas/receita-modulo.md` e reaproveite as peças genéricas.
 5. Saída de comandos sempre resumida (`| tail`); conferência por texto durante a parte; build,
    Lighthouse e capturas de tela só no fechamento.
 
@@ -21,9 +21,9 @@ Mesma qualidade, bem menos gasto. **Você (Claude) é responsável por lembrar e
 que o dono esqueça:
 
 1. **Mesma conversa, sem pedir conversa nova** (dono, 29/11/2026). O dono não quer abrir outro
-   chat. Quando a conversa fica longa, o app resume sozinho; por isso o `ESTADO.md` é a memória
+   chat. Quando a conversa fica longa, o app resume sozinho; por isso o `docs/ESTADO.md` é a memória
    oficial: ao fechar cada parte, atualize-o (feito, decisões, próximo passo) antes de começar a
-   seguinte. Depois de um resumo automático, releia só o `ESTADO.md` e o plano da parte atual.
+   seguinte. Depois de um resumo automático, releia só o `docs/ESTADO.md` e o plano da parte atual.
    Nunca recomende abrir conversa nova nem entregue "prompt para o próximo chat".
 2. **Testar por texto, não clicando.** Regras, números e permissões: consultas no banco (`psql`)
    e `fetch`/JavaScript na página. Navegador com cliques só para o que só se vê clicando (ex.:
@@ -53,41 +53,43 @@ que o dono esqueça:
 ## Como trabalhar
 
 - **Por partes, sem esperar aprovação** (dono, 29/11/2026). Para cada parte: plano de 1 página →
-  construir → conferir por texto → fechamento (verificar, audit, Lighthouse, `ESTADO.md`, commit)
+  construir → conferir por texto → fechamento (verificar, audit, Lighthouse, `docs/ESTADO.md`, commit)
   → próxima parte, tudo seguido. Perguntas de negócio: escolha a opção mais simples, anote no plano
-  e no `ESTADO.md` ("decidido por Claude, dono pode mudar") e siga. Pare e pergunte só para:
+  e no `docs/ESTADO.md` ("decidido por Claude, dono pode mudar") e siga. Pare e pergunte só para:
   instalar pacote, algo irreversível/fora do computador, ou dúvida que mude muito o sistema. No
   fim, um resumo curto do que testar.
 - Perguntas de negócio só na parte em que forem necessárias. Pedidos fora da parte → pendências do
-  `ESTADO.md`.
+  `docs/ESTADO.md`.
 - **Peça permissão antes de instalar qualquer pacote** fora do plano aprovado.
 - **Fechamento de parte:** `npm run verificar` sem erro, `npm audit` sem falha alta/crítica,
-  Lighthouse ≥ 95 (desempenho e acessibilidade), `ESTADO.md` atualizado (e `PLANO.md` se mudou
+  Lighthouse ≥ 95 (desempenho e acessibilidade), `docs/ESTADO.md` atualizado (e `docs/PLANO.md` se mudou
   alguma tela), commit no Git.
 - Dados fictícios durante a construção; dados reais só depois da parte aprovada.
 
 ## Mapa do projeto
 
-| Onde                    | O quê                                                               |
-| ----------------------- | ------------------------------------------------------------------- |
-| `ESTADO.md`             | Situação atual, decisões, pendências                                |
-| `PLANO.md`              | Visão do sistema (para o dono): telas, regras, ideias para depois   |
-| `planos/`               | Plano da parte em andamento (apagado ao fechar; resumo no ESTADO)   |
-| `notas/`                | Ambiente, banco e login, segurança, Next.js 16, receita de módulo   |
-| `src/proxy.ts`          | Porteiro: CSP com nonce e exigência de login                        |
-| `next.config.ts`        | Demais cabeçalhos de segurança                                      |
-| `src/app/`              | Telas: `(publico)/entrar` e `(sistema)/…`                           |
-| `src/modulos/`          | clientes, acompanhamento, financeiro, painel (consultas, ações, UI) |
-| `src/componentes/`      | `ui/` (shadcn), `layout/`, `graficos/`, `marca/` (logo, etiqueta)   |
-| `src/estilos/marca.css` | **Fonte única** de cores, fontes, cantos, sombras e cores de status |
-| `src/lib/`              | Login/sessão, menu (`navegacao.ts`), período, formatação, status    |
-| `src/banco/`            | Esquema (Drizzle) e conexão; migrações em `banco/migracoes/`        |
-| `scripts/`              | Abrir o sistema, trocar senha, cópia, dados de teste, Lighthouse    |
+| Onde                      | O quê                                                                       |
+| ------------------------- | --------------------------------------------------------------------------- |
+| `docs/ESTADO.md`          | Situação atual, decisões, pendências                                        |
+| `docs/PLANO.md`           | Visão do sistema (para o dono): telas, regras, ideias para depois           |
+| `docs/planos/`            | Plano da parte em andamento (apagado ao fechar; resumo no ESTADO)           |
+| `docs/notas/`             | Ambiente, banco e login, segurança, servidor, Next.js 16, receita de módulo |
+| `atalhos/`                | Atalhos de dois cliques do dono                                             |
+| `src/proxy.ts`            | Porteiro: CSP com nonce e exigência de login                                |
+| `next.config.ts`          | Demais cabeçalhos de segurança                                              |
+| `src/app/`                | Telas (só rotas): `(publico)/entrar` e `(sistema)/…`                        |
+| `src/modulos/`            | clientes, acompanhamento, financeiro, painel (consultas, ações, UI)         |
+| `src/modulos/financeiro/` | Comum na raiz; `receber/`, `pagar/`, `contratos/` e `empresa/`              |
+| `src/componentes/`        | `ui/` (peças), `layout/`, `graficos/`, `marca/` (logo, etiqueta)            |
+| `src/estilos/marca.css`   | **Fonte única** de cores, fontes, cantos, sombras e cores de status         |
+| `src/lib/`                | Login/sessão, menu (`navegacao.ts`), período, formatação, status            |
+| `src/banco/`              | Esquema (Drizzle) e conexão; migrações em `banco/migracoes/`                |
+| `scripts/`                | `banco/`, `teste/` (dados fictícios, Lighthouse), `servidor/`, `local/`     |
 
 ## Padrões
 
 - **No ar desde 15/12/2026:** o sistema em uso é o do servidor (endereço e detalhes em
-  `notas/servidor.md`); o banco real é o de lá. O banco real deste computador é uma cópia parada:
+  `docs/notas/servidor.md`); o banco real é o de lá. O banco real deste computador é uma cópia parada:
   não lançar nada nele. Construção e testes seguem aqui (porta 3000, banco de teste).
 - **Atualizar o sistema real:** commit → `npm run publicar -- "o que mudou"` → o dono clica em
   Implantar no Easypanel. Nunca `git push` da `main` (o GitHub é público; o histórico cita clientes).

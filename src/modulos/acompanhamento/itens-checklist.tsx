@@ -14,7 +14,7 @@ import { Dialogo } from "@/componentes/ui/dialogo";
 import { Input } from "@/componentes/ui/input";
 import { Textarea } from "@/componentes/ui/textarea";
 import { formatarData, hojeIso } from "@/lib/formatacao";
-import { Botoes, useFormulario } from "@/modulos/financeiro/acoes-linha-cobranca";
+import { Botoes, useFormulario } from "@/componentes/ui/formulario-janela";
 
 import { marcarItem, salvarItem } from "./acoes";
 import type { ItemChecklist } from "./consultas";

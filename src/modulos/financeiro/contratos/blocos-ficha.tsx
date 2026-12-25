@@ -12,11 +12,11 @@ import {
   listarServicos,
   totalMensalCentavos,
   vendasDoCliente,
-} from "./consultas";
+} from "../consultas";
 import { BotaoContrato } from "./dialogo-contrato";
 import { BotaoReajuste } from "./dialogo-reajuste";
 import { BotaoCancelarVenda, BotaoRegistrarVenda } from "./dialogo-venda";
-import { NOME_USUARIO_EXTRA } from "./opcoes";
+import { NOME_USUARIO_EXTRA } from "../opcoes";
 
 type ClienteFicha = { id: string; empresa: string; status: StatusCliente };
 

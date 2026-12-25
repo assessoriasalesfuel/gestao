@@ -4,7 +4,7 @@
  */
 import pg from "pg";
 
-import { completarCnpj, textoDeBusca } from "../src/lib/validacao-br.ts";
+import { completarCnpj, textoDeBusca } from "../../src/lib/validacao-br.ts";
 
 const url = process.env.BANCO_URL_DONO;
 if (!url) throw new Error("Falta BANCO_URL_DONO no .env.local");

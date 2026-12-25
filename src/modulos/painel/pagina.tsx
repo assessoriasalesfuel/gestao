@@ -23,7 +23,7 @@ import { INFO_STATUS_CLIENTE, STATUS_DA_JORNADA } from "@/lib/status-cliente";
 import { INFO_FASE } from "@/modulos/acompanhamento/opcoes";
 import { ROTULO_ORIGEM } from "@/modulos/clientes/opcoes";
 import { garantirCobrancas } from "@/modulos/financeiro/consultas";
-import { garantirDespesas } from "@/modulos/financeiro/consultas-despesas";
+import { garantirDespesas } from "@/modulos/financeiro/pagar/consultas-despesas";
 import { receitaRecorrente } from "@/modulos/financeiro/consultas-resumo";
 import { INICIO_DOS_DADOS, somarMeses } from "@/modulos/financeiro/opcoes";
 

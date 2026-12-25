@@ -5,7 +5,7 @@ import type { EstadoFormulario } from "@/lib/formulario";
 import { cnpjValido } from "@/lib/validacao-br";
 
 import { consultarCnpj, guardarConsulta } from "./empresa";
-import { podeFinanceiro } from "./opcoes";
+import { podeFinanceiro } from "../opcoes";
 
 /** Minha empresa (Parte 26): grava o CNPJ e já consulta os dados públicos. */
 export async function salvarCnpj(_: EstadoFormulario, dados: FormData): Promise<EstadoFormulario> {

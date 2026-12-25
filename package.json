@@ -13,14 +13,14 @@
     "verificar": "npm run tipos && npm run lint && npm run formatar:conferir",
     "banco:gerar": "node --env-file=.env.local node_modules/drizzle-kit/bin.cjs generate",
     "banco:migrar": "node --env-file=.env.local node_modules/drizzle-kit/bin.cjs migrate",
-    "banco:zerar": "node --env-file=.env.local scripts/banco-zerar.mts && npm run banco:migrar && npm run banco:dados-teste",
-    "banco:dados-teste": "node --env-file=.env.local scripts/usuarios.mts dados-teste && node --env-file=.env.local scripts/clientes-teste.mts && node --env-file=.env.local scripts/financeiro-teste.mts && node --env-file=.env.local scripts/cobrancas-teste.mts && node --env-file=.env.local scripts/despesas-teste.mts && node --env-file=.env.local scripts/acompanhamento-teste.mts && npm run teste:senha",
-    "usuario:criar": "node --env-file=.env.local scripts/usuarios.mts criar",
-    "usar": "node scripts/usar.mts",
-    "publicar": "node scripts/publicar.mts",
-    "servidor:levar-dados": "node scripts/levar-para-servidor.mts",
-    "banco:copia": "node scripts/copia-seguranca.mts --agora",
-    "teste:senha": "node --env-file=.env.local scripts/senha-teste.mts"
+    "banco:zerar": "node --env-file=.env.local scripts/banco/banco-zerar.mts && npm run banco:migrar && npm run banco:dados-teste",
+    "banco:dados-teste": "node --env-file=.env.local scripts/banco/usuarios.mts dados-teste && node --env-file=.env.local scripts/teste/clientes-teste.mts && node --env-file=.env.local scripts/teste/financeiro-teste.mts && node --env-file=.env.local scripts/teste/cobrancas-teste.mts && node --env-file=.env.local scripts/teste/despesas-teste.mts && node --env-file=.env.local scripts/teste/acompanhamento-teste.mts && npm run teste:senha",
+    "usuario:criar": "node --env-file=.env.local scripts/banco/usuarios.mts criar",
+    "usar": "node scripts/local/usar.mts",
+    "publicar": "node scripts/servidor/publicar.mts",
+    "servidor:levar-dados": "node scripts/servidor/levar-para-servidor.mts",
+    "banco:copia": "node scripts/banco/copia-seguranca.mts --agora",
+    "teste:senha": "node --env-file=.env.local scripts/teste/senha-teste.mts"
   },
   "dependencies": {
     "class-variance-authority": "0.7.1",

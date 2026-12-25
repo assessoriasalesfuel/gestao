@@ -5,7 +5,7 @@
  *   (`-- --agora` faz outra cópia mesmo que a de hoje já exista).
  * - Banco: o do `.env.production.local` (dados reais), se existir; senão o do `.env.local`.
  * - Pasta: `COPIAS_PASTA` no `.env.local` (ex.: pen drive); padrão `%USERPROFILE%\SF Gestão - cópias`.
- * - Restaurar: ver `notas/banco-e-login.md` ("Cópia de segurança").
+ * - Restaurar: ver `docs/notas/banco-e-login.md` ("Cópia de segurança").
  */
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync } from "node:fs";
@@ -14,7 +14,7 @@ import path from "node:path";
 import { parseEnv } from "node:util";
 
 const MANTER = 30;
-const raiz = path.resolve(import.meta.dirname, "..");
+const raiz = path.resolve(import.meta.dirname, "../..");
 
 function lerAmbiente(): Record<string, string | undefined> {
   const ambiente: Record<string, string | undefined> = { ...process.env };

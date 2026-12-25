@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useState } from "react";
+import { useState } from "react";
 import { MoreHorizontalIcon, PlusIcon } from "lucide-react";
 import { DropdownMenu } from "radix-ui";
 
@@ -8,7 +8,8 @@ import { AvisoFormulario } from "@/componentes/ui/aviso-formulario";
 import { Button } from "@/componentes/ui/button";
 import { Dica } from "@/componentes/ui/dica";
 import { ariaDoCampo, Campo, InputReais } from "@/componentes/ui/campo";
-import { Dialogo, FecharDialogo, useConcluirAoSalvar } from "@/componentes/ui/dialogo";
+import { Dialogo } from "@/componentes/ui/dialogo";
+import { Botoes, classeItem, useFormulario } from "@/componentes/ui/formulario-janela";
 import { Input } from "@/componentes/ui/input";
 import {
   Select,
@@ -18,10 +19,9 @@ import {
   SelectValue,
 } from "@/componentes/ui/select";
 import { Textarea } from "@/componentes/ui/textarea";
-import type { EstadoFormulario } from "@/lib/formulario";
 import { centavosParaCampo, formatarReais, lerReais } from "@/lib/dinheiro";
 
-import type { Encargos } from "./encargos";
+import type { Encargos } from "../encargos";
 import { formatarData, hojeIso } from "@/lib/formatacao";
 
 import {
@@ -36,7 +36,7 @@ import {
   ROTULO_FORMA,
   type FormaRecebimento,
   type SituacaoCobranca,
-} from "./opcoes";
+} from "../opcoes";
 
 export type CobrancaDaLinha = {
   id: string;
@@ -48,37 +48,6 @@ export type CobrancaDaLinha = {
   /** Atrasada: multa e juros calculados para hoje (Minha empresa). */
   encargos?: Encargos;
 };
-
-export type Acao = (estado: EstadoFormulario, dados: FormData) => Promise<EstadoFormulario>;
-
-export function Botoes({
-  pendente,
-  texto,
-  perigo,
-}: {
-  pendente: boolean;
-  texto: string;
-  perigo?: boolean;
-}) {
-  return (
-    <div className="flex justify-end gap-2 max-md:flex-col-reverse max-md:[&>*]:h-11 max-md:[&>*]:w-full">
-      <FecharDialogo asChild>
-        <Button type="button" variant="ghost" disabled={pendente}>
-          Voltar
-        </Button>
-      </FecharDialogo>
-      <Button type="submit" variant={perigo ? "destructive" : "default"} carregando={pendente}>
-        {texto}
-      </Button>
-    </div>
-  );
-}
-
-export function useFormulario(acao: Acao, aoConcluir: () => void) {
-  const [estado, enviar, pendente] = useActionState(acao, {});
-  useConcluirAoSalvar(estado, aoConcluir);
-  return { estado, enviar, pendente, e: estado.campos ?? {}, v: estado.valores };
-}
 
 function FormReceber({ c, aoConcluir }: { c: CobrancaDaLinha; aoConcluir: () => void }) {
   const { estado, enviar, pendente, e, v } = useFormulario(receberCobranca, aoConcluir);
@@ -251,9 +220,6 @@ const TITULOS: Record<Exclude<Janela, null>, string> = {
   cancelar: "Cancelar cobrança",
   desfazer: "Desfazer pagamento",
 };
-
-export const classeItem =
-  "flex h-9 cursor-pointer items-center rounded-md px-3 text-sm outline-none select-none data-[highlighted]:bg-muted";
 
 /** Botões da linha da cobrança, conforme a situação. */
 export function AcoesLinhaCobranca({ c }: { c: CobrancaDaLinha }) {

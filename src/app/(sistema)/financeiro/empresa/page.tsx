@@ -10,14 +10,14 @@ import { formatarData, hojeIso } from "@/lib/formatacao";
 import { itemDoMenu } from "@/lib/navegacao";
 import { formatarDocumento } from "@/lib/validacao-br";
 import { garantirCobrancas } from "@/modulos/financeiro/consultas";
-import { garantirDespesas } from "@/modulos/financeiro/consultas-despesas";
+import { garantirDespesas } from "@/modulos/financeiro/pagar/consultas-despesas";
 import { fluxoPrevisto } from "@/modulos/financeiro/consultas-resumo";
-import { BotaoEncargos } from "@/modulos/financeiro/dialogo-encargos";
-import { BotaoImpostos } from "@/modulos/financeiro/dialogo-impostos";
+import { BotaoEncargos } from "@/modulos/financeiro/empresa/dialogo-encargos";
+import { BotaoImpostos } from "@/modulos/financeiro/empresa/dialogo-impostos";
 import { percentual } from "@/modulos/financeiro/encargos";
-import { dasDoAno, obterEmpresa, recebidoNoAno } from "@/modulos/financeiro/empresa";
+import { dasDoAno, obterEmpresa, recebidoNoAno } from "@/modulos/financeiro/empresa/empresa";
 import { INICIO_DOS_DADOS, podeFinanceiro } from "@/modulos/financeiro/opcoes";
-import { BotaoAtualizarCnpj, FormularioCnpj } from "@/modulos/financeiro/pecas-empresa";
+import { BotaoAtualizarCnpj, FormularioCnpj } from "@/modulos/financeiro/empresa/pecas-empresa";
 
 /**
  * Financeiro → Minha empresa (Parte 26): dados públicos do CNPJ (grátis), limite do MEI no ano,

@@ -18,7 +18,7 @@ import { Textarea } from "@/componentes/ui/textarea";
 import { centavosParaCampo, formatarReais } from "@/lib/dinheiro";
 import { hojeIso } from "@/lib/formatacao";
 
-import { salvarContrato } from "./acoes";
+import { salvarContrato } from "../acoes";
 
 export type PlanoDaLista = { id: string; nome: string; precoCentavos: number | null };
 

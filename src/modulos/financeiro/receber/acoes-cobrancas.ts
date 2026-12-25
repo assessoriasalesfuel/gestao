@@ -9,13 +9,13 @@ import { formatarData } from "@/lib/formatacao";
 import { exigirUsuario } from "@/lib/dono";
 import { errosDosCampos, type EstadoFormulario } from "@/lib/formulario";
 
-import { podeFinanceiro } from "./opcoes";
+import { podeFinanceiro } from "../opcoes";
 import {
   esquemaCancelarCobranca,
   esquemaCobrancaManual,
   esquemaEditarCobranca,
   esquemaReceber,
-} from "./validacao";
+} from "../validacao";
 
 /**
  * Ações das cobranças (Financeiro → A receber). Devolvem `{ sucesso }` ou os erros.

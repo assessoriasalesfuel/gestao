@@ -10,8 +10,8 @@ import { ariaDoCampo, Campo } from "@/componentes/ui/campo";
 import { Dialogo, FecharDialogo, useConcluirAoSalvar } from "@/componentes/ui/dialogo";
 import { Input } from "@/componentes/ui/input";
 
-import { salvarEncargos } from "./acoes";
-import { percentual, type ConfigEncargos } from "./encargos";
+import { salvarEncargos } from "../acoes";
+import { percentual, type ConfigEncargos } from "../encargos";
 
 const AJUDA_MULTA = "Cobrada uma vez, assim que a cobrança atrasa (o comum é 2%).";
 const AJUDA_JUROS = "Por mês de atraso, proporcional aos dias (o comum é 1% ao mês).";

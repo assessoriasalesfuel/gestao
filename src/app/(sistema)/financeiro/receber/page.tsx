@@ -1,5 +1,5 @@
 import { cn } from "cn";
-import { obterEncargos } from "@/modulos/financeiro/empresa";
+import { obterEncargos } from "@/modulos/financeiro/empresa/empresa";
 import { calcularEncargos } from "@/modulos/financeiro/encargos";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -25,7 +25,10 @@ import { itemDoMenu } from "@/lib/navegacao";
 import { enderecoCom, lerOpcao, lerParametro } from "@/lib/parametros-url";
 import { anosDisponiveis, limitesDeMes, lerPeriodo } from "@/lib/periodo";
 import { BotaoExportar } from "@/modulos/financeiro/botao-exportar";
-import { AcoesLinhaCobranca, BotaoNovaCobranca } from "@/modulos/financeiro/acoes-linha-cobranca";
+import {
+  AcoesLinhaCobranca,
+  BotaoNovaCobranca,
+} from "@/modulos/financeiro/receber/acoes-linha-cobranca";
 import {
   clientesParaCobranca,
   garantirCobrancas,

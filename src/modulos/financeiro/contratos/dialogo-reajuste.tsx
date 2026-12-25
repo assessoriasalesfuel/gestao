@@ -16,7 +16,7 @@ import {
 } from "@/componentes/ui/select";
 import { centavosParaCampo, formatarReais } from "@/lib/dinheiro";
 
-import { reajustarContrato } from "./acoes";
+import { reajustarContrato } from "../acoes";
 
 const MESES = [
   "janeiro",

@@ -9,7 +9,7 @@ import { randomBytes, scryptSync } from "node:crypto";
 
 import pg from "pg";
 
-import { exigirBancoDeTeste } from "./banco-de-teste.mts";
+import { exigirBancoDeTeste } from "../banco/banco-de-teste.mts";
 
 const EMAIL = "teste@sfgestao.local";
 const url = process.env.BANCO_URL_DONO;

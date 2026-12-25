@@ -5,9 +5,9 @@ implantação) e financeiro. Fica no ar num servidor próprio, com login, e só 
 
 ## Como usar
 
-- **Abrir:** pelo endereço do sistema, no computador ou no celular. O `Abrir SF Gestão.cmd` agora abre o
-  sistema no ar (a cópia antiga deste computador só com `npm run usar`). Antes de 22/12, abria a
-  cópia antiga deste computador (parada em 15/12/2026): não lançar nada nela.
+- **Abrir:** pelo endereço do sistema, no computador ou no celular, ou com dois cliques em
+  `atalhos/Abrir SF Gestão.cmd`. A cópia antiga deste computador (parada em 15/12/2026) só abre com
+  `npm run usar`; não lançar nada nela.
 - **Esqueceu a senha:** pedir ajuda ao Claude (o `Trocar senha do SF Gestão.cmd` só vale para a
   cópia deste computador).
 
@@ -26,16 +26,21 @@ implantação) e financeiro. Fica no ar num servidor próprio, com login, e só 
 ## Pastas
 
 ```
+atalhos/              atalhos de dois cliques (abrir o sistema, trocar senha da cópia local)
 banco/migracoes/      mudanças do banco, em ordem
-notas/                anotações técnicas (ambiente, banco e login, segurança, Next.js)
+docs/                 PLANO.md (visão do sistema); ESTADO.md e notas/ ficam só no computador
 public/marca/         logos sem fundo
-scripts/              abrir o sistema, trocar senha, cópia, dados de teste, Lighthouse
-src/app/              telas: (publico)/entrar e (sistema)/…
+scripts/banco/        cópia de segurança, usuários, recriar o banco de teste
+scripts/teste/        dados fictícios, senha de teste, Lighthouse
+scripts/servidor/     publicar no GitHub, levar os dados ao servidor
+scripts/local/        abrir a cópia local, trocar a senha dela
+src/app/              telas (só rotas): (publico)/entrar e (sistema)/…
 src/banco/            esquema e conexão do banco
-src/componentes/      peças visuais (ui, layout, gráficos, marca)
+src/componentes/      peças visuais (ui, layout, graficos, marca)
 src/estilos/          cores, fontes e formas da marca (marca.css é a fonte única)
 src/lib/              regras gerais (login, sessão, menu, período, formatação)
-src/modulos/          clientes, acompanhamento, financeiro e painel
+src/modulos/          clientes, acompanhamento, painel e financeiro
+                      (financeiro: receber, pagar, contratos, empresa)
 src/proxy.ts          porteiro: política de segurança e exigência de login
 ```
 
@@ -44,5 +49,4 @@ src/proxy.ts          porteiro: política de segurança e exigência de login
 Next.js 16 · React 19 · TypeScript rigoroso · Tailwind CSS 4 · shadcn/ui (Radix) ·
 PostgreSQL 18 + Drizzle · ESLint · Prettier. Versões travadas no `package.json`.
 
-Documentos: [ESTADO.md](ESTADO.md) (situação atual) · [PLANO.md](PLANO.md) (visão do sistema) ·
-[notas/seguranca.md](notas/seguranca.md).
+Visão do sistema: [docs/PLANO.md](docs/PLANO.md).

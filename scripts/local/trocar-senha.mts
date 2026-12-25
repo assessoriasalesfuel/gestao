@@ -4,7 +4,7 @@
  * arquivos e ao banco).
  *
  *   Trocar senha do SF Gestão.cmd   (dois cliques)  → banco REAL (.env.production.local)
- *   node scripts/trocar-senha.mts --teste            → banco de TESTE (.env.local)
+ *   node scripts/local/trocar-senha.mts --teste            → banco de TESTE (.env.local)
  */
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
@@ -13,7 +13,7 @@ import { parseEnv } from "node:util";
 
 import pg from "pg";
 
-const raiz = path.resolve(import.meta.dirname, "..");
+const raiz = path.resolve(import.meta.dirname, "../..");
 const teste = process.argv.includes("--teste");
 const arquivos = teste ? [".env.local"] : [".env.local", ".env.production.local"];
 const ambiente: Record<string, string> = {};

@@ -1,7 +1,7 @@
 import { cn } from "cn";
-import { obterEncargos } from "@/modulos/financeiro/empresa";
+import { obterEncargos } from "@/modulos/financeiro/empresa/empresa";
 import { calcularEncargosDas } from "@/modulos/financeiro/encargos";
-import { selicMensal } from "@/modulos/financeiro/selic";
+import { selicMensal } from "@/modulos/financeiro/empresa/selic";
 import { notFound } from "next/navigation";
 import { ReceiptIcon, SearchXIcon } from "lucide-react";
 
@@ -25,13 +25,16 @@ import { itemDoMenu } from "@/lib/navegacao";
 import { lerOpcao, lerParametro } from "@/lib/parametros-url";
 import { anosDisponiveis, limitesDeMes, lerPeriodo } from "@/lib/periodo";
 import { BotaoExportar } from "@/modulos/financeiro/botao-exportar";
-import { AcoesLinhaDespesa, BotaoNovaDespesa } from "@/modulos/financeiro/acoes-linha-despesa";
+import {
+  AcoesLinhaDespesa,
+  BotaoNovaDespesa,
+} from "@/modulos/financeiro/pagar/acoes-linha-despesa";
 import {
   garantirDespesas,
   listarCategorias,
   listarDespesas,
   totaisDespesasDoMes,
-} from "@/modulos/financeiro/consultas-despesas";
+} from "@/modulos/financeiro/pagar/consultas-despesas";
 import {
   INFO_SITUACAO,
   podeFinanceiro,
@@ -40,7 +43,7 @@ import {
   SITUACOES_COBRANCA,
 } from "@/modulos/financeiro/opcoes";
 import { GRADE_NUMEROS, Numero } from "@/modulos/financeiro/pecas";
-import { VisaoPagar } from "@/modulos/financeiro/visao-pagar";
+import { VisaoPagar } from "@/modulos/financeiro/pagar/visao-pagar";
 
 export default async function PaginaAPagar({ searchParams }: PageProps<"/financeiro/pagar">) {
   const usuario = await exigirUsuario();

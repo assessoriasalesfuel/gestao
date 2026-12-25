@@ -32,7 +32,7 @@ import {
   BlocoVendas,
   financeiroDoCliente,
   SecaoFicha,
-} from "@/modulos/financeiro/blocos-ficha";
+} from "@/modulos/financeiro/contratos/blocos-ficha";
 import { totalMensalCentavos } from "@/modulos/financeiro/consultas";
 import { podeFinanceiro } from "@/modulos/financeiro/opcoes";
 import { podeGravarClientes, ROTULO_MOTIVO_SAIDA, ROTULO_ORIGEM } from "@/modulos/clientes/opcoes";

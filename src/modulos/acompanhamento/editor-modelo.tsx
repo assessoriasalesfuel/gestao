@@ -13,7 +13,7 @@ import { Dica } from "@/componentes/ui/dica";
 import { ariaDoCampo, Campo } from "@/componentes/ui/campo";
 import { Dialogo } from "@/componentes/ui/dialogo";
 import { Input } from "@/componentes/ui/input";
-import { Botoes, useFormulario } from "@/modulos/financeiro/acoes-linha-cobranca";
+import { Botoes, useFormulario } from "@/componentes/ui/formulario-janela";
 
 import { alternarItemModelo, excluirItemModelo, moverItemModelo, salvarItemModelo } from "./acoes";
 import type { ItemModelo } from "./consultas";

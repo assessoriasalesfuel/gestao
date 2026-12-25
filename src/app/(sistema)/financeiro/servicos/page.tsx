@@ -15,7 +15,7 @@ import { exigirUsuario } from "@/lib/dono";
 import { formatarReais } from "@/lib/dinheiro";
 import { itemDoMenu } from "@/lib/navegacao";
 import { listarServicos } from "@/modulos/financeiro/consultas";
-import { BotaoServico } from "@/modulos/financeiro/dialogo-servico";
+import { BotaoServico } from "@/modulos/financeiro/contratos/dialogo-servico";
 import { podeFinanceiro, ROTULO_TIPO_SERVICO } from "@/modulos/financeiro/opcoes";
 
 /**

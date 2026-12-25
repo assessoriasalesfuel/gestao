@@ -20,12 +20,12 @@ import { formatarReais } from "@/lib/dinheiro";
 import { hojeIso } from "@/lib/formatacao";
 import { itemDoMenu } from "@/lib/navegacao";
 import { lerParametro } from "@/lib/parametros-url";
-import { AcoesFixa } from "@/modulos/financeiro/acoes-fixas";
-import { BotaoNovaDespesa } from "@/modulos/financeiro/acoes-linha-despesa";
-import { listarCategorias, listarRecorrentes } from "@/modulos/financeiro/consultas-despesas";
+import { AcoesFixa } from "@/modulos/financeiro/pagar/acoes-fixas";
+import { BotaoNovaDespesa } from "@/modulos/financeiro/pagar/acoes-linha-despesa";
+import { listarCategorias, listarRecorrentes } from "@/modulos/financeiro/pagar/consultas-despesas";
 import { podeFinanceiro } from "@/modulos/financeiro/opcoes";
 import { Numero } from "@/modulos/financeiro/pecas";
-import { VisaoPagar } from "@/modulos/financeiro/visao-pagar";
+import { VisaoPagar } from "@/modulos/financeiro/pagar/visao-pagar";
 
 /** "2026-11-01" → "11/2026". */
 const mesAno = (d: string) => `${d.slice(5, 7)}/${d.slice(0, 4)}`;

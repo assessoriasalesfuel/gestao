@@ -9,7 +9,7 @@ import { errosDosCampos, type EstadoFormulario } from "@/lib/formulario";
 import { hojeIso } from "@/lib/formatacao";
 import { textoDeBusca } from "@/lib/validacao-br";
 
-import { podeFinanceiro } from "./opcoes";
+import { podeFinanceiro } from "../opcoes";
 import {
   esquemaCancelarDespesa,
   esquemaCategoria,
@@ -18,7 +18,7 @@ import {
   esquemaEncerrarRecorrente,
   esquemaNovaDespesa,
   esquemaPagar,
-} from "./validacao";
+} from "../validacao";
 
 /**
  * Ações de Financeiro → A pagar (Parte 8). Devolvem `{ sucesso }` ou os erros.

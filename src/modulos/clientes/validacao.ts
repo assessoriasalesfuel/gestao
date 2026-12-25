@@ -86,8 +86,6 @@ export const esquemaCliente = z.object({
   observacoes: textoOpcional(2000),
 });
 
-export type DadosCliente = z.output<typeof esquemaCliente>;
-
 /** Mudança de status: data até hoje; motivo obrigatório para pausar e para saídas. */
 export const esquemaMudarStatus = z
   .object({

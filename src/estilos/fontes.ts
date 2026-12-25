@@ -6,7 +6,7 @@ import localFont from "next/font/local";
  *
  * Arquivos WOFF2 só com as letras usadas em português (acentos, ç, €, travessões): ~7× menores
  * que os originais em TTF (que ficam em C:\Edição com IA\Estilo). Como foram gerados:
- * notas/ambiente-e-verificacao.md ("Peças e fontes").
+ * docs/notas/ambiente-e-verificacao.md ("Peças e fontes").
  */
 export const fonteTitulo = localFont({
   src: "./fontes/Outfit.woff2",

@@ -19,7 +19,7 @@ import { Textarea } from "@/componentes/ui/textarea";
 import { centavosParaCampo, formatarReais } from "@/lib/dinheiro";
 import { hojeIso } from "@/lib/formatacao";
 
-import { cancelarVenda, registrarVenda } from "./acoes";
+import { cancelarVenda, registrarVenda } from "../acoes";
 
 export type AvulsoDaLista = {
   id: string;

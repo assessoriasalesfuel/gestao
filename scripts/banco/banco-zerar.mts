@@ -1,7 +1,7 @@
 /**
  * Apaga TODO o banco local e deixa vazio, para ser recriado só a partir dos arquivos de
  * `banco/migracoes/`. Uso: `npm run banco:zerar` (que depois aplica as migrações e os dados de teste).
- * Só funciona no banco de TESTE (`sf_gestao`); o banco real é recusado (scripts/banco-de-teste.mts).
+ * Só funciona no banco de TESTE (`sf_gestao`); o banco real é recusado (scripts/banco/banco-de-teste.mts).
  */
 import pg from "pg";
 

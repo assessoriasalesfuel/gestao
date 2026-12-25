@@ -3,7 +3,7 @@
  * Uso: npm run publicar -- "o que mudou"   (com --conferir no fim: só confere, não envia)
  *
  * Nunca envie a branch "main" direto: o histórico e as anotações citam clientes reais. Aqui vai só
- * uma foto dos arquivos, sem ESTADO.md e notas/, e o envio para se achar senha ou dado de cliente.
+ * uma foto dos arquivos, sem docs/ESTADO.md e docs/notas/, e o envio para se achar senha ou dado de cliente.
  */
 import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync, rmSync } from "node:fs";
@@ -12,7 +12,9 @@ import { join } from "node:path";
 import pg from "pg";
 
 const REPOSITORIO = "https://github.com/assessoriasalesfuel/gestao.git";
-const FORA = ["ESTADO.md", "notas", "planos"];
+const FORA = ["docs/ESTADO.md", "docs/notas", "docs/planos"];
+/** Trava: se uma anotação interna mudar de pasta e escapar da lista acima, o envio para. */
+const INTERNO = /(^|\/)(ESTADO\.md|notas\/|planos\/|\.env(?!\.example$))/;
 const AUTOR = "Assessoria Sales Fuel";
 const EMAIL = "assessoriasalesfuel@users.noreply.github.com";
 
@@ -62,7 +64,10 @@ try {
   git("rm", "-r", "-q", "--cached", "--ignore-unmatch", "--", ...FORA);
   const arvore = git("write-tree");
 
-  const achados: string[] = [];
+  const achados: string[] = git("-c", "core.quotepath=off", "ls-files")
+    .split("\n")
+    .filter((arquivo) => INTERNO.test(arquivo))
+    .map((arquivo) => `anotação interna: ${arquivo}`);
   for (const { tipo, texto } of await proibidos()) {
     try {
       const onde = git("grep", "-l", "-i", "-F", "-e", texto, arvore);

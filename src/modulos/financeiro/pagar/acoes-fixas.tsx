@@ -13,7 +13,7 @@ import { Input } from "@/componentes/ui/input";
 import { formatarReais } from "@/lib/dinheiro";
 import { hojeIso } from "@/lib/formatacao";
 
-import { Botoes, classeItem, useFormulario } from "./acoes-linha-cobranca";
+import { Botoes, classeItem, useFormulario } from "@/componentes/ui/formulario-janela";
 import {
   alternarCategoria,
   editarRecorrente,

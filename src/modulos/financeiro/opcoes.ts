@@ -50,7 +50,6 @@ export const ROTULO_FORMA: Record<FormaRecebimento, string> = {
 };
 
 export const ORIGENS_COBRANCA = ["contrato", "venda", "manual"] as const;
-export type OrigemCobranca = (typeof ORIGENS_COBRANCA)[number];
 
 /** Situação calculada da cobrança (não fica gravada: depende da data de hoje). */
 export const SITUACOES_COBRANCA = ["a_vencer", "atrasada", "paga", "cancelada"] as const;

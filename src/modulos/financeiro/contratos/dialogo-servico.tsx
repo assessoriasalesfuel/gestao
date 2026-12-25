@@ -17,8 +17,8 @@ import {
 } from "@/componentes/ui/select";
 import { centavosParaCampo } from "@/lib/dinheiro";
 
-import { salvarServico } from "./acoes";
-import { OPCOES_TIPO_SERVICO, ROTULO_TIPO_SERVICO, type TipoServico } from "./opcoes";
+import { salvarServico } from "../acoes";
+import { OPCOES_TIPO_SERVICO, ROTULO_TIPO_SERVICO, type TipoServico } from "../opcoes";
 
 export type ServicoEditavel = {
   id: string;

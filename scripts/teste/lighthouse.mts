@@ -1,6 +1,6 @@
 /**
  * Lighthouse (fechamento de parte). Uso:
- *   node --env-file=.env.local scripts/lighthouse.mts <pasta-saida> <url> [url...]
+ *   node --env-file=.env.local scripts/teste/lighthouse.mts <pasta-saida> <url> [url...]
  *
  * Com login (Parte 28): cria uma sessão TEMPORÁRIA no banco de TESTE (sf_gestao), passa o cookie
  * para o Lighthouse e apaga a sessão no fim. Meça numa versão final ligada ao banco de teste
@@ -12,7 +12,7 @@ import { readFileSync } from "node:fs";
 
 import pg from "pg";
 
-import { exigirBancoDeTeste } from "./banco-de-teste.mts";
+import { exigirBancoDeTeste } from "../banco/banco-de-teste.mts";
 
 const [pasta, ...urls] = process.argv.slice(2);
 if (!pasta || urls.length === 0) throw new Error("Uso: lighthouse.mts <pasta> <url> [url...]");

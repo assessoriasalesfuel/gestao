@@ -2,7 +2,7 @@
  * Abre o SF Gestão no MODO DE USO (rápido): http://localhost:3456
  *
  * - Prepara a versão final (build) só quando o código mudou desde a última vez (~1 minuto).
- * - Faz a cópia de segurança do dia (scripts/copia-seguranca.mts).
+ * - Faz a cópia de segurança do dia (scripts/banco/copia-seguranca.mts).
  * - Liga o sistema e abre o navegador. Fechar a janela desliga o sistema.
  *
  * Uso: dois cliques em "Abrir SF Gestão.cmd" (ou `npm run usar`).
@@ -18,7 +18,7 @@ import { parseEnv } from "node:util";
 // Porta própria (a 3001 é usada por outros programas, ex.: Dolphin Anty).
 const PORTA = 3456;
 const ENDERECO = `http://localhost:${PORTA}`;
-const raiz = path.resolve(import.meta.dirname, "..");
+const raiz = path.resolve(import.meta.dirname, "../..");
 const next = path.join(raiz, "node_modules", "next", "dist", "bin", "next");
 const marca = path.join(raiz, ".next", "sf-versao.txt");
 
@@ -83,7 +83,7 @@ if (existsSync(envReal)) {
   });
 }
 try {
-  execFileSync(process.execPath, [path.join(raiz, "scripts", "copia-seguranca.mts")], {
+  execFileSync(process.execPath, [path.join(raiz, "scripts", "banco", "copia-seguranca.mts")], {
     cwd: raiz,
     stdio: "inherit",
   });
