@@ -1,6 +1,7 @@
 /**
- * Multa e juros por atraso (22/12/2026). Percentuais em Minha empresa (padrão de mercado: 2% de
- * multa, uma vez só, e 1% de juros ao mês, proporcional aos dias de atraso: 1% ÷ 30 por dia).
+ * Multa e juros por atraso (22/12/2026). Percentuais em Minha empresa. Contrato, cláusula 10.3: 5% de
+ * multa, uma vez só, e 1% de juros ao mês, proporcional aos dias de atraso (1% ÷ 30 por dia). A
+ * correção pelo IPCA, também prevista, não é somada (em até 30 dias de atraso, algo como 0,4% do valor).
  * Calculado na hora, sobre o valor da cobrança; nada é gravado até o pagamento.
  */
 

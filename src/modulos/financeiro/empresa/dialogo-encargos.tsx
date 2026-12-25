@@ -13,8 +13,8 @@ import { Input } from "@/componentes/ui/input";
 import { salvarEncargos } from "../acoes";
 import { percentual, type ConfigEncargos } from "../encargos";
 
-const AJUDA_MULTA = "Cobrada uma vez, assim que a cobrança atrasa (o comum é 2%).";
-const AJUDA_JUROS = "Por mês de atraso, proporcional aos dias (o comum é 1% ao mês).";
+const AJUDA_MULTA = "Cobrada uma vez, assim que a cobrança atrasa (contrato: 5%).";
+const AJUDA_JUROS = "Por mês de atraso, proporcional aos dias (contrato: 1% ao mês).";
 
 function FormularioEncargos({ cfg, aoConcluir }: { cfg: ConfigEncargos; aoConcluir: () => void }) {
   const [estado, enviar, pendente] = useActionState(salvarEncargos, {});

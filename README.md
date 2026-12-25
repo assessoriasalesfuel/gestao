@@ -27,6 +27,7 @@ implantação) e financeiro. Fica no ar num servidor próprio, com login, e só 
 
 ```
 atalhos/              atalhos de dois cliques (abrir o sistema, trocar senha da cópia local)
+copias/               cópias de segurança do banco (só neste computador, fora do Git)
 banco/migracoes/      mudanças do banco, em ordem
 docs/                 PLANO.md (visão do sistema); ESTADO.md e notas/ ficam só no computador
 public/marca/         logos sem fundo

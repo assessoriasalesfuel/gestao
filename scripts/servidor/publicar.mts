@@ -14,7 +14,7 @@ import pg from "pg";
 const REPOSITORIO = "https://github.com/assessoriasalesfuel/gestao.git";
 const FORA = ["docs/ESTADO.md", "docs/notas", "docs/planos"];
 /** Trava: se uma anotação interna mudar de pasta e escapar da lista acima, o envio para. */
-const INTERNO = /(^|\/)(ESTADO\.md|notas\/|planos\/|\.env(?!\.example$))/;
+const INTERNO = /(^|\/)(ESTADO\.md|notas\/|planos\/|copias\/|\.env(?!\.example$))|\.dump/;
 const AUTOR = "Assessoria Sales Fuel";
 const EMAIL = "assessoriasalesfuel@users.noreply.github.com";
 

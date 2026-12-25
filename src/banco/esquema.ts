@@ -445,7 +445,7 @@ export const configuracao = pgTable(
     /** Cobrança atrasada (22/12/2026): multa única e juros ao mês, proporcionais aos dias. */
     multaAtraso: numeric("multa_atraso", { precision: 5, scale: 2, mode: "number" })
       .notNull()
-      .default(2),
+      .default(5),
     jurosMes: numeric("juros_mes", { precision: 5, scale: 2, mode: "number" }).notNull().default(1),
     atualizadoEm: timestamp("atualizado_em", { withTimezone: true }).notNull().defaultNow(),
   },

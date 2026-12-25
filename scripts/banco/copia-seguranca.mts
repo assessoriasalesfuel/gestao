@@ -4,12 +4,11 @@
  * - Roda sozinha ao abrir o sistema ("Abrir SF Gestão.cmd"); à mão: `npm run banco:copia`
  *   (`-- --agora` faz outra cópia mesmo que a de hoje já exista).
  * - Banco: o do `.env.production.local` (dados reais), se existir; senão o do `.env.local`.
- * - Pasta: `COPIAS_PASTA` no `.env.local` (ex.: pen drive); padrão `%USERPROFILE%\SF Gestão - cópias`.
+ * - Pasta: `COPIAS_PASTA` no `.env.local` (ex.: pen drive); padrão `copias/`, na pasta do sistema (fora do Git).
  * - Restaurar: ver `docs/notas/banco-e-login.md` ("Cópia de segurança").
  */
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync } from "node:fs";
-import os from "node:os";
 import path from "node:path";
 import { parseEnv } from "node:util";
 
@@ -35,7 +34,7 @@ const url = ambiente.BANCO_URL_DONO;
 if (!url) throw new Error("Falta BANCO_URL_DONO no .env.local");
 const banco = decodeURIComponent(new URL(url).pathname.replace(/^\//, ""));
 
-const pasta = ambiente.COPIAS_PASTA || path.join(os.homedir(), "SF Gestão - cópias");
+const pasta = ambiente.COPIAS_PASTA || path.join(raiz, "copias");
 mkdirSync(pasta, { recursive: true });
 
 const hoje = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo" }).format(new Date());

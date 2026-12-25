@@ -125,7 +125,7 @@ export async function obterEmpresa(usuario: UsuarioLogado) {
     limiteCentavos: config?.limiteMeiCentavos ?? 8100000,
     dasRecorrenteId: config?.dasRecorrenteId ?? null,
     encargos: {
-      multa: config ? Number(config.multaAtraso) : 2,
+      multa: config ? Number(config.multaAtraso) : 5,
       jurosMes: config ? Number(config.jurosMes) : 1,
     },
   };
@@ -144,7 +144,7 @@ export async function obterEncargos(usuario: UsuarioLogado) {
       .where(eq(configuracao.id, 1)),
   );
   return {
-    multa: config ? Number(config.multa) : 2,
+    multa: config ? Number(config.multa) : 5,
     jurosMes: config ? Number(config.juros) : 1,
     /** Despesa fixa "DAS do MEI" (para os encargos da Receita em A pagar). */
     dasRecorrenteId: config?.das ?? null,

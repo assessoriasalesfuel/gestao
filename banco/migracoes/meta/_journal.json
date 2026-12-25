@@ -288,6 +288,13 @@
       "when": 1797950112335,
       "tag": "0040_multa_juros_atraso",
       "breakpoints": true
+    },
+    {
+      "idx": 41,
+      "version": "7",
+      "when": 1798234308897,
+      "tag": "0041_multa_do_contrato",
+      "breakpoints": true
     }
   ]
 }

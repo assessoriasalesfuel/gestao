@@ -74,6 +74,7 @@ que o dono esqueça:
 | `docs/PLANO.md`           | Visão do sistema (para o dono): telas, regras, ideias para depois           |
 | `docs/planos/`            | Plano da parte em andamento (apagado ao fechar; resumo no ESTADO)           |
 | `docs/notas/`             | Ambiente, banco e login, segurança, servidor, Next.js 16, receita de módulo |
+| `copias/`                 | Cópias de segurança do banco (dados reais: fora do Git)                     |
 | `atalhos/`                | Atalhos de dois cliques do dono                                             |
 | `src/proxy.ts`            | Porteiro: CSP com nonce e exigência de login                                |
 | `next.config.ts`          | Demais cabeçalhos de segurança                                              |
